@@ -1,21 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import {
-  ChevronLeft,
-  Calendar,
-  User,
-  Briefcase,
-  Users,
-  Flag,
-  Activity,
-  ExternalLink,
-  Github,
-  Star,
-  Clock,
-  CheckCircle2,
-  X,
-  Eye
-} from 'lucide-react'
+import { ChevronLeft, Calendar, User, Briefcase, Users, Flag, Activity, ExternalLink, Github, Star, Clock, CheckCircle2, X, Eye } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { usePublishedProject } from '@/hooks/use.blog.projects'
 import LoadingOverlay from '@/components/customs/loading.overlay'
@@ -274,7 +259,11 @@ const ProjectDetailPage = () => {
                 <DetailItem icon={<User className="h-4 w-4" />} label="Client" value={project.client || 'Personal project'} />
                 <DetailItem icon={<Briefcase className="h-4 w-4" />} label="Role" value={project.role || 'Not specified'} />
                 <DetailItem icon={<Calendar className="h-4 w-4" />} label="Timeline" value={period} />
-                <DetailItem icon={<Users className="h-4 w-4" />} label="Team Size" value={project.teamSize ? `${project.teamSize} member(s)` : 'Not specified'} />
+                <DetailItem
+                  icon={<Users className="h-4 w-4" />}
+                  label="Team Size"
+                  value={project.teamSize ? `${project.teamSize} member(s)` : 'Not specified'}
+                />
                 <DetailItem
                   icon={<Flag className="h-4 w-4" />}
                   label="Priority"

@@ -56,10 +56,7 @@ const ProjectsPage = () => {
     featured: featuredOnly
   })
 
-  const projects = useMemo(
-    () => projectsData?.pages?.flatMap((page) => page.items || []) || [],
-    [projectsData]
-  )
+  const projects = useMemo(() => projectsData?.pages?.flatMap((page) => page.items || []) || [], [projectsData])
   const totalProjects = projectsData?.pages?.[0]?.meta?.totalItems || 0
 
   useEffect(() => {
@@ -190,7 +187,12 @@ const ProjectsPage = () => {
               )}
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="flex items-center gap-2">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="flex items-center gap-2"
+            >
               <button
                 type="button"
                 onClick={() => setFeaturedOnly((value) => !value)}
@@ -247,7 +249,9 @@ const ProjectsPage = () => {
 
           {debouncedSearch && (
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-sm text-gray-400">
-              {projects.length > 0 ? `Found ${projects.length} project${projects.length !== 1 ? 's' : ''} for "${debouncedSearch}"` : `No projects found for "${debouncedSearch}"`}
+              {projects.length > 0
+                ? `Found ${projects.length} project${projects.length !== 1 ? 's' : ''} for "${debouncedSearch}"`
+                : `No projects found for "${debouncedSearch}"`}
             </motion.p>
           )}
         </header>
@@ -287,7 +291,11 @@ const ProjectsPage = () => {
         )}
 
         {!isLoading && projects.length === 0 && !isError && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-lg border border-indigo-500/20 bg-slate-900/50 p-12 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="rounded-lg border border-indigo-500/20 bg-slate-900/50 p-12 text-center"
+          >
             <Sparkles className="mx-auto mb-4 h-12 w-12 text-indigo-400/60" />
             <h3 className="mb-2 text-xl font-semibold text-white">No projects found</h3>
             <p className="text-gray-400">Try adjusting your search or filters.</p>
@@ -337,7 +345,9 @@ const ProjectCard = ({ project, index }) => {
           )}
 
           <div className="absolute right-0 bottom-0 left-0 z-20 flex items-center justify-between bg-gradient-to-t from-slate-900 to-transparent p-4">
-            <span className={`rounded-full px-3 py-1 text-xs font-medium ${PROGRESS_STATUS_COLORS[project.progressStatus] || 'bg-slate-500/20 text-slate-300'}`}>
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-medium ${PROGRESS_STATUS_COLORS[project.progressStatus] || 'bg-slate-500/20 text-slate-300'}`}
+            >
               {PROGRESS_STATUS_LABELS[project.progressStatus] || project.progressStatus}
             </span>
             <span className="text-xs font-medium text-gray-300">{progress}% complete</span>

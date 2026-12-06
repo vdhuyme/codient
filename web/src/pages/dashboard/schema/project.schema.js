@@ -26,7 +26,11 @@ export const PROJECT_SCHEMA = z
     priority: z.enum(['low', 'medium', 'high', 'urgent'], { required_error: 'Priority is required' }),
     progress: z.preprocess(
       (value) => (value === '' || value === null || value === undefined ? 0 : Number(value)),
-      z.number({ invalid_type_error: 'Progress must be a number' }).int().min(0, 'Progress cannot be less than 0').max(100, 'Progress cannot exceed 100')
+      z
+        .number({ invalid_type_error: 'Progress must be a number' })
+        .int()
+        .min(0, 'Progress cannot be less than 0')
+        .max(100, 'Progress cannot exceed 100')
     ),
     featured: z.boolean(),
     client: z.string().max(255, 'Client must not exceed 255 characters').optional(),

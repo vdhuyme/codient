@@ -1,15 +1,6 @@
 import api from '@/utils/axios'
 
-export const getProjects = async ({
-  page,
-  limit,
-  search,
-  sortBy = 'createdAt',
-  orderBy = 'DESC',
-  featured,
-  progressStatus,
-  priority
-}) => {
+export const getProjects = async ({ page, limit, search, sortBy = 'createdAt', orderBy = 'DESC', featured, progressStatus, priority }) => {
   const response = await api.get('/projects', {
     params: { page, limit, search, sortBy, orderBy, featured, progressStatus, priority }
   })

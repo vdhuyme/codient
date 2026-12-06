@@ -14,20 +14,23 @@ const GoogleCallback = () => {
   const { setAuthToken } = useAuth()
   const handledCode = useRef(null)
 
-  const handleCallback = useCallback(async (code) => {
-    setIsLoading(true)
-    try {
-      const { accessToken, refreshToken } = await callback(code)
-      setAuthToken({ accessToken, refreshToken })
-      navigate('/')
-    } catch (error) {
-      toast.error(error?.data?.message || 'An error occurred during login')
-      console.error('Fail to login:', error)
-      navigate('/')
-    } finally {
-      setIsLoading(false)
-    }
-  }, [navigate, setAuthToken])
+  const handleCallback = useCallback(
+    async (code) => {
+      setIsLoading(true)
+      try {
+        const { accessToken, refreshToken } = await callback(code)
+        setAuthToken({ accessToken, refreshToken })
+        navigate('/')
+      } catch (error) {
+        toast.error(error?.data?.message || 'An error occurred during login')
+        console.error('Fail to login:', error)
+        navigate('/')
+      } finally {
+        setIsLoading(false)
+      }
+    },
+    [navigate, setAuthToken]
+  )
 
   useEffect(() => {
     if (code && handledCode.current !== code) {

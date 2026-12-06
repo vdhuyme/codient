@@ -12,7 +12,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/vdhuy/codient"
+    "url": "https://github.com/vdhuyme/codient.git"
   },
   "license": "MIT",
   "author": "Vo Duc Huy",
@@ -23,6 +23,8 @@
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "prettier": "prettier --check .",
     "prettier:fix": "prettier --write .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "preview": "vite preview"
   },
   "overrides": {

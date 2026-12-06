@@ -16,7 +16,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/vdhuy/codient"
+    "url": "https://github.com/vdhuyme/codient.git"
   },
   "license": "MIT",
   "author": "Vo Duc Huy",
@@ -26,13 +26,15 @@
     "dev": "ts-node-dev --respawn -r tsconfig-paths/register src/index.ts",
     "lint": "eslint . --ext .ts",
     "lint:fix": "eslint . --ext .ts --fix",
-    "migration:generate": "npm run typeorm -- migration:generate -d src/data-source.ts",
-    "migration:undo": "npm run typeorm -- migration:revert -d src/data-source.ts",
-    "migration:up": "npm run typeorm -- migration:run -d src/data-source.ts",
+    "migration:generate": "pnpm run typeorm -- migration:generate -d src/data-source.ts",
+    "migration:undo": "pnpm run typeorm -- migration:revert -d src/data-source.ts",
+    "migration:up": "pnpm run typeorm -- migration:run -d src/data-source.ts",
     "check": "prettier --check .",
     "check:fix": "prettier --write .",
-    "production": "npm run build && npm start",
-    "production:first": "npm run build && npm run migration:up && npm run seed:up && npm start",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "production": "pnpm run build && pnpm run start",
+    "production:first": "pnpm run build && pnpm run migration:up && pnpm run seed:up && pnpm run start",
     "seed:up": "ts-node -r tsconfig-paths/register ./node_modules/@jorgebodega/typeorm-seeding/dist/cli.js seed -d src/data-source.ts src/seeders/**/*{.ts,.js}",
     "start": "node dist/index.js",
     "typeorm": "node -r ts-node/register -r tsconfig-paths/register ./typeorm-cli.js"

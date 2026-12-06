@@ -43,10 +43,7 @@ export default [
       ...jsxRuntime.rules,
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
-      'react-refresh/only-export-components': [
-        'warn',
-        { allowConstantExport: true, allowExportNames: ['useAuth', 'useAuthorize'] }
-      ],
+      'react-refresh/only-export-components': ['warn', { allowConstantExport: true, allowExportNames: ['useAuth', 'useAuthorize'] }],
       'react/prop-types': 'off'
     }
   }

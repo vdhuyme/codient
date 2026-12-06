@@ -169,9 +169,7 @@ const ProjectForm = ({ defaultValues, onSubmit, isEdit = false, loading = false 
             <Controller
               name="name"
               control={control}
-              render={({ field }) => (
-                <Input {...field} placeholder="Enter project name" className={errors.name ? 'border-red-500' : ''} />
-              )}
+              render={({ field }) => <Input {...field} placeholder="Enter project name" className={errors.name ? 'border-red-500' : ''} />}
             />
           </FormField>
         </div>
@@ -230,11 +228,7 @@ const ProjectForm = ({ defaultValues, onSubmit, isEdit = false, loading = false 
 
         <div className="md:col-span-2">
           <FormField label="Tech Stack" error={errors.techStack} hint="Separate technologies with commas, e.g. React, Node.js, PostgreSQL">
-            <Controller
-              name="techStack"
-              control={control}
-              render={({ field }) => <Input {...field} placeholder="React, Node.js, PostgreSQL" />}
-            />
+            <Controller name="techStack" control={control} render={({ field }) => <Input {...field} placeholder="React, Node.js, PostgreSQL" />} />
           </FormField>
         </div>
 
@@ -252,9 +246,7 @@ const ProjectForm = ({ defaultValues, onSubmit, isEdit = false, loading = false 
           <Controller
             name="demoUrl"
             control={control}
-            render={({ field }) => (
-              <Input {...field} placeholder="https://project-demo.com" className={errors.demoUrl ? 'border-red-500' : ''} />
-            )}
+            render={({ field }) => <Input {...field} placeholder="https://project-demo.com" className={errors.demoUrl ? 'border-red-500' : ''} />}
           />
         </FormField>
 
@@ -306,11 +298,7 @@ const ProjectForm = ({ defaultValues, onSubmit, isEdit = false, loading = false 
         </FormField>
 
         <FormField label="Client" error={errors.client}>
-          <Controller
-            name="client"
-            control={control}
-            render={({ field }) => <Input {...field} placeholder="Client or company name" />}
-          />
+          <Controller name="client" control={control} render={({ field }) => <Input {...field} placeholder="Client or company name" />} />
         </FormField>
 
         <FormField label="Your Role" error={errors.role}>
@@ -321,7 +309,9 @@ const ProjectForm = ({ defaultValues, onSubmit, isEdit = false, loading = false 
           <Controller
             name="teamSize"
             control={control}
-            render={({ field }) => <Input {...field} type="number" min="1" placeholder="e.g. 4" className={errors.teamSize ? 'border-red-500' : ''} />}
+            render={({ field }) => (
+              <Input {...field} type="number" min="1" placeholder="e.g. 4" className={errors.teamSize ? 'border-red-500' : ''} />
+            )}
           />
         </FormField>
 
@@ -350,11 +340,7 @@ const ProjectForm = ({ defaultValues, onSubmit, isEdit = false, loading = false 
         </FormField>
 
         <FormField label="Start Date" error={errors.startDate}>
-          <Controller
-            name="startDate"
-            control={control}
-            render={({ field }) => <Input {...field} type="date" value={field.value || ''} />}
-          />
+          <Controller name="startDate" control={control} render={({ field }) => <Input {...field} type="date" value={field.value || ''} />} />
         </FormField>
 
         <FormField label="End Date" error={errors.endDate}>
@@ -371,7 +357,11 @@ const ProjectForm = ({ defaultValues, onSubmit, isEdit = false, loading = false 
               name="featured"
               control={control}
               render={({ field }) => (
-                <Switch checked={Boolean(field.value)} onChange={(e) => field.onChange(e.target.checked)} label="Show this project in featured sections" />
+                <Switch
+                  checked={Boolean(field.value)}
+                  onChange={(e) => field.onChange(e.target.checked)}
+                  label="Show this project in featured sections"
+                />
               )}
             />
           </FormField>
@@ -527,11 +517,7 @@ const ProjectsPage = () => {
         header: 'Thumbnail',
         cell: ({ row }) => (
           <div className="h-12 w-16 overflow-hidden rounded-lg bg-slate-700">
-            <img
-              src={row.original.thumbnail || defaultAvatar(row.original.name)}
-              alt={row.original.name}
-              className="h-full w-full object-cover"
-            />
+            <img src={row.original.thumbnail || defaultAvatar(row.original.name)} alt={row.original.name} className="h-full w-full object-cover" />
           </div>
         ),
         enableSorting: false

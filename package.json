@@ -1,0 +1,18 @@
+{
+  "name": "codient",
+  "version": "1.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.11.2",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names api,web --prefix-colors blue,green \"pnpm --filter @codient/api dev\" \"pnpm --filter @codient/web dev\"",
+    "build": "pnpm --recursive --if-present build",
+    "lint": "pnpm --recursive --if-present lint",
+    "format": "pnpm --recursive --parallel format",
+    "format:check": "pnpm --recursive --parallel format:check",
+    "prepare": "husky || true"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "husky": "^9.1.7"
+  }
+}
