@@ -1,5 +1,5 @@
 {
-  "name": "vdhuyme-client",
+  "name": "@codient/web",
   "private": true,
   "version": "1.0.1",
   "type": "module",

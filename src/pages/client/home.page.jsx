@@ -291,7 +291,7 @@ const HomePage = () => {
             <SocialButton
               icon={<Facebook className="h-5 w-5" />}
               label="Facebook"
-              href="https://www.facebook.com/VDH.me"
+              href="https://www.facebook.com/vdhuy.me"
               activeTooltip={activeTooltip}
               setActiveTooltip={setActiveTooltip}
             />
