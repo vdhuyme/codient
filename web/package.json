@@ -58,6 +58,7 @@
     "lucide-react": "^0.511.0",
     "motion": "^12.23.12",
     "nprogress": "^0.2.0",
+    "quill": "2.0.3",
     "quill-image-drop-module": "^1.0.3",
     "quill-resize-image": "^1.0.11",
     "react": "^19.1.0",
