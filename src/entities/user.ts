@@ -9,6 +9,7 @@ import {
 } from 'typeorm'
 import { Post } from '@entities/post'
 import { Comment } from '@entities/comment'
+import { Project } from '@entities/project'
 
 @Entity({ name: 'users' })
 export class User {
@@ -47,6 +48,12 @@ export class User {
 
   @OneToMany(() => Comment, comment => comment.user, { onDelete: 'CASCADE', onUpdate: 'CASCADE' })
   comments: Comment[]
+
+  @OneToMany(() => Project, project => project.author, {
+    onDelete: 'SET NULL',
+    onUpdate: 'CASCADE'
+  })
+  projects: Project[]
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date

@@ -2,11 +2,13 @@ import { TYPES } from '@constants/types'
 import { ICategoryRepository } from '@repositories/contracts/category.repository.interface'
 import { ICommentRepository } from '@repositories/contracts/comment.repository.interface'
 import { IPostRepository } from '@repositories/contracts/post.repository.interface'
+import { IProjectRepository } from '@repositories/contracts/project.repository.interface'
 import { ITagRepository } from '@repositories/contracts/tag.repository.interface'
 import { IUserRepository } from '@repositories/contracts/user.repository.interface'
 import CategoryRepository from '@repositories/implements/category.repository'
 import CommentRepository from '@repositories/implements/comment.repository'
 import PostRepository from '@repositories/implements/post.repository'
+import ProjectRepository from '@repositories/implements/project.repository'
 import TagRepository from '@repositories/implements/tag.repository'
 import UserRepository from '@repositories/implements/user.repository'
 import { IAuthService } from '@services/contracts/auth.service.interface'
@@ -14,6 +16,7 @@ import { ICategoryService } from '@services/contracts/category.service.interface
 import { ICommentService } from '@services/contracts/comment.service.interface'
 import { IImagekitService } from '@services/contracts/imagekit.service.interface'
 import { IPostService } from '@services/contracts/post.service.interface'
+import { IProjectService } from '@services/contracts/project.service.interface'
 import { IStatsService } from '@services/contracts/stats.service.interface'
 import { ITagService } from '@services/contracts/tag.service.interface'
 import { IUserService } from '@services/contracts/user.service.interface'
@@ -22,6 +25,7 @@ import CategoryService from '@services/implements/category.service'
 import CommentService from '@services/implements/comment.service'
 import ImagekitService from '@services/implements/imagekit.service'
 import PostService from '@services/implements/post.service'
+import ProjectService from '@services/implements/project.service'
 import StatsService from '@services/implements/stats.service'
 import TagService from '@services/implements/tag.service'
 import UserService from '@services/implements/user.service'
@@ -41,6 +45,7 @@ container.bind<ITagRepository>(TYPES.TagRepository).to(TagRepository).inSingleto
 container.bind<IUserRepository>(TYPES.UserRepository).to(UserRepository).inSingletonScope()
 container.bind<IPostRepository>(TYPES.PostRepository).to(PostRepository).inSingletonScope()
 container.bind<ICommentRepository>(TYPES.CommentRepository).to(CommentRepository).inSingletonScope()
+container.bind<IProjectRepository>(TYPES.ProjectRepository).to(ProjectRepository).inSingletonScope()
 
 // Services
 container.bind<ITagService>(TYPES.TagService).to(TagService).inSingletonScope()
@@ -51,5 +56,6 @@ container.bind<ICategoryService>(TYPES.CategoryService).to(CategoryService).inSi
 container.bind<IPostService>(TYPES.PostService).to(PostService).inSingletonScope()
 container.bind<ICommentService>(TYPES.CommentService).to(CommentService).inSingletonScope()
 container.bind<IUserService>(TYPES.UserService).to(UserService).inSingletonScope()
+container.bind<IProjectService>(TYPES.ProjectService).to(ProjectService).inSingletonScope()
 
 export { container }

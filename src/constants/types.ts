@@ -7,6 +7,7 @@ const TYPES = {
   UserRepository: Symbol.for('UserRepository'),
   PostRepository: Symbol.for('PostRepository'),
   CommentRepository: Symbol.for('CommentRepository'),
+  ProjectRepository: Symbol.for('ProjectRepository'),
 
   TagService: Symbol.for('TagService'),
   AuthService: Symbol.for('AuthService'),
@@ -14,7 +15,8 @@ const TYPES = {
   StatsService: Symbol.for('StatsService'),
   PostService: Symbol.for('PostService'),
   CommentService: Symbol.for('CommentService'),
-  UserService: Symbol.for('UserService')
+  UserService: Symbol.for('UserService'),
+  ProjectService: Symbol.for('ProjectService')
 }
 
 export { TYPES }

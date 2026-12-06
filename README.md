@@ -173,6 +173,16 @@ npm run production
 - `PUT /api/categories/:id` - Update category
 - `DELETE /api/categories/:id` - Delete category
 
+### Project Endpoints
+
+- `GET /api/projects/published-projects` - Get published projects (public)
+- `GET /api/projects/published-projects/:id` - Get a published project by ID (public)
+- `GET /api/projects` - Get all projects (requires `project.read`)
+- `GET /api/projects/:id` - Get project by ID (requires `project.read`)
+- `POST /api/projects` - Create project (requires `project.create`)
+- `PUT /api/projects/:id` - Update project (requires `project.update`)
+- `DELETE /api/projects/:id` - Delete project (requires `project.delete`)
+
 ### User Endpoints
 
 - `GET /api/users/profile` - Get user profile
