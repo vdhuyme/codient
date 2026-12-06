@@ -53,15 +53,11 @@ export default class AuthService implements IAuthService {
     return { accessToken, refreshToken }
   }
 
-  private validateUser(user: User | null) {
+  async login(email: string, password: string): Promise<IAuthResponse> {
+    const user = await this.userRepository.findOneBy({ email })
     if (!user || user.status === BASE_STATUS.BLOCKED) {
       throw new UnauthorizedException('Invalid credentials or blocked account')
     }
-  }
-
-  async login(email: string, password: string): Promise<IAuthResponse> {
-    const user = await this.userRepository.findOneBy({ email })
-    this.validateUser(user)
 
     if (!Hash.check(password, user?.password as string)) {
       throw new UnauthorizedException('Invalid credentials')
