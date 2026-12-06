@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Search, Calendar, User, Clock, ChevronRight, Filter, ChevronLeft, LoaderCircle } from 'lucide-react'
+import { Search, Calendar, User, Clock, ChevronRight, Filter, ChevronLeft, LoaderCircle, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useDebounce } from '@/hooks/use.debounce'
 import { dateFormat } from '@/utils/date'
@@ -285,6 +285,18 @@ const BlogPage = () => {
           {posts && posts.length > 0 && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-8 text-center text-sm text-gray-400">
               Showing {posts.length} of {totalPosts} articles
+            </motion.div>
+          )}
+
+          {!isPostsLoading && (!posts || posts.length === 0) && !isPostsError && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-lg border border-indigo-500/20 bg-slate-900/50 p-12 text-center"
+            >
+              <Sparkles className="mx-auto mb-4 h-12 w-12 text-indigo-400/60" />
+              <h3 className="mb-2 text-xl font-semibold text-white">No articles found</h3>
+              <p className="text-gray-400">Try adjusting your search or filters.</p>
             </motion.div>
           )}
 
