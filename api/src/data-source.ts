@@ -4,8 +4,9 @@ import path from 'path'
 
 import logger from '@config/logging'
 import { DataSource, DataSourceOptions } from 'typeorm'
-import type { NodeEnvironment } from './types/environment'
 import { config } from '@config/app'
+
+import type { NodeEnvironment } from './types/environment'
 
 const env = config.app.env
 const basePath: string = __dirname
@@ -20,6 +21,7 @@ const databaseConfig: Record<NodeEnvironment, DataSourceOptions> = {
     database: config.database.database,
     synchronize: config.database.synchronize,
     logging: config.database.logging,
+    ssl: config.database.ssl,
     entities: [path.join(basePath, 'entities', '**', '*{.ts,.js}')],
     migrations: [path.join(basePath, 'migrations', '**', '*{.ts,.js}')],
     subscribers: [path.join(basePath, 'subscribers', '**', '*{.ts,.js}')]
