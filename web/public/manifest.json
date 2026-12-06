@@ -1,0 +1,21 @@
+{
+  "name": "Vo Duc Huy",
+  "short_name": "Vo Duc Huy",
+  "description": "Showcasing the work and skills of Vo Duc Huy, a passionate web developer.",
+  "start_url": "/",
+  "display": "standalone",
+  "icons": [
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "author": "Vo Duc Huy",
+  "version": "1.0.1",
+  "categories": ["portfolio", "development"],
+  "keywords": ["web developer", "software engineer", "SWE", "portfolio", "projects", "backend", "frontend"],
+  "lang": "en",
+  "dir": "ltr",
+  "orientation": "any",
+  "related_applications": []
+}

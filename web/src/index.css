@@ -1,0 +1,508 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sofia&family=Slabo+27px&family=Roboto:wght@300;400;700&family=Inconsolata:wght@200;300;400;500;600;700;800;900&family=Ubuntu:wght@300;400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Base layer */
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  ::selection {
+    background-color: hsl(172, 67%, 55%);
+    color: white;
+  }
+}
+
+@layer base {
+  p {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    line-height: 1.75;
+  }
+}
+
+@layer base {
+  li {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+  }
+}
+
+/* Quill Editor Dark Theme */
+/* CSS for Quill font options */
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value='sofia']::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value='sofia']::before {
+  content: 'Sofia';
+  font-family: 'Sofia', cursive;
+}
+
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value='slabo']::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value='slabo']::before {
+  content: 'Slabo';
+  font-family: 'Slabo 27px', serif;
+}
+
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value='roboto']::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value='roboto']::before {
+  content: 'Roboto';
+  font-family: 'Roboto', sans-serif;
+}
+
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value='inconsolata']::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value='inconsolata']::before {
+  content: 'Inconsolata';
+  font-family: 'Inconsolata', monospace;
+}
+
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value='jakarta']::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value='jakarta']::before {
+  content: 'Jakarta Sans';
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value='ubuntu']::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value='ubuntu']::before {
+  content: 'Ubuntu';
+  font-family: 'Ubuntu', sans-serif;
+}
+
+.ql-font-sofia {
+  font-family: 'Sofia', cursive;
+}
+
+.ql-font-slabo {
+  font-family: 'Slabo 27px', serif;
+}
+
+.ql-font-roboto {
+  font-family: 'Roboto', sans-serif;
+}
+
+.ql-font-inconsolata {
+  font-family: 'Inconsolata', monospace;
+}
+
+.ql-font-jakarta {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.ql-font-ubuntu {
+  font-family: 'Ubuntu', sans-serif;
+}
+
+.quill-editor-container {
+  --quill-bg: #1e293b;
+  --quill-border: #334155;
+  --quill-text: #f1f5f9;
+  --quill-text-muted: #94a3b8;
+  --quill-hover: #475569;
+  --quill-active: #0f172a;
+
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.ql-tooltip {
+  left: 0 !important;
+}
+
+.quill-editor-container .ql-toolbar,
+.quill-editor-container .ql-container {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.quill-editor-container .ql-toolbar {
+  background-color: var(--quill-bg);
+  border: 1px solid var(--quill-border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  padding: 12px;
+}
+
+.quill-editor-container .ql-container {
+  border: 1px solid var(--quill-border);
+  border-radius: 0 0 8px 8px;
+  background-color: var(--quill-bg);
+}
+
+.quill-editor-container .ql-editor {
+  color: var(--quill-text);
+  padding: 16px;
+  line-height: 1.6;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.quill-editor-container .ql-editor.ql-blank::before {
+  color: var(--quill-text-muted);
+  font-style: normal;
+  opacity: 0.7;
+}
+
+/* Code block container scroll fix */
+.quill-editor-container .ql-editor pre {
+  background-color: var(--quill-active);
+  color: var(--quill-text);
+  padding: 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 16px 0;
+  white-space: pre;
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+}
+
+/* Optional: Fix multi-line code (Quill renders each line in div) */
+.quill-editor-container .ql-editor .ql-code-block {
+  background-color: transparent;
+  padding: 0;
+  white-space: pre;
+  font-family: 'Menlo', 'Monaco', monospace;
+}
+
+/* Inline code */
+.quill-editor-container .ql-editor code {
+  background-color: var(--quill-active);
+  color: #fbbf24;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Menlo', 'Monaco', monospace;
+}
+
+/* Headings */
+.quill-editor-container .ql-editor h1,
+.quill-editor-container .ql-editor h2,
+.quill-editor-container .ql-editor h3,
+.quill-editor-container .ql-editor h4,
+.quill-editor-container .ql-editor h5,
+.quill-editor-container .ql-editor h6 {
+  color: var(--quill-text);
+  margin: 16px 0 8px 0;
+}
+
+.quill-editor-container .ql-editor p {
+  margin: 8px 0;
+}
+
+/* Blockquote */
+.quill-editor-container .ql-editor blockquote {
+  border-left: 4px solid #3b82f6;
+  background-color: rgba(59, 130, 246, 0.1);
+  padding: 12px 16px;
+  margin: 16px 0;
+  border-radius: 0 6px 6px 0;
+}
+
+/* Table */
+.quill-editor-container .ql-editor table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+}
+
+.quill-editor-container .ql-editor table td,
+.quill-editor-container .ql-editor table th {
+  border: 1px solid var(--quill-border);
+  padding: 8px 12px;
+}
+
+.quill-editor-container .ql-editor table th {
+  background-color: var(--quill-active);
+  font-weight: 600;
+}
+
+/* List */
+.quill-editor-container .ql-editor ul,
+.quill-editor-container .ql-editor ol {
+  padding-left: 24px;
+  margin: 12px 0;
+}
+
+.quill-editor-container .ql-editor li {
+  margin: 4px 0;
+}
+
+/* Links */
+.quill-editor-container .ql-editor a {
+  color: #3b82f6;
+  text-decoration: underline;
+}
+
+.quill-editor-container .ql-editor a:hover {
+  color: #60a5fa;
+}
+
+/* Media */
+.quill-editor-container .ql-editor img,
+.quill-editor-container .ql-editor iframe {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin: 8px 0;
+}
+
+/* Scrollbar */
+.quill-editor-container .ql-editor::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.quill-editor-container .ql-editor::-webkit-scrollbar-track {
+  background: var(--quill-active);
+  border-radius: 4px;
+}
+
+.quill-editor-container .ql-editor::-webkit-scrollbar-thumb {
+  background: var(--quill-border);
+  border-radius: 4px;
+}
+
+.quill-editor-container .ql-editor::-webkit-scrollbar-thumb:hover {
+  background: var(--quill-hover);
+}
+
+/* Toolbar buttons */
+.quill-editor-container .ql-toolbar .ql-formats {
+  margin-right: 15px;
+}
+
+.quill-editor-container .ql-toolbar button {
+  color: var(--quill-text-muted);
+  border: none;
+  background: transparent;
+  padding: 6px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.quill-editor-container .ql-toolbar button:hover {
+  color: var(--quill-text);
+  background-color: var(--quill-hover);
+}
+
+.quill-editor-container .ql-toolbar button.ql-active {
+  color: #3b82f6;
+  background-color: var(--quill-active);
+}
+
+.quill-editor-container .ql-toolbar .ql-stroke {
+  stroke: var(--quill-text-muted);
+}
+
+.quill-editor-container .ql-toolbar button:hover .ql-stroke,
+.quill-editor-container .ql-toolbar button.ql-active .ql-stroke {
+  stroke: #3b82f6;
+}
+
+.quill-editor-container .ql-toolbar .ql-fill {
+  fill: var(--quill-text-muted);
+}
+
+.quill-editor-container .ql-toolbar button:hover .ql-fill,
+.quill-editor-container .ql-toolbar button.ql-active .ql-fill {
+  fill: #3b82f6;
+}
+
+/* Picker dropdown */
+.quill-editor-container .ql-toolbar .ql-picker {
+  color: var(--quill-text-muted);
+}
+
+.quill-editor-container .ql-toolbar .ql-picker-label {
+  border: none;
+  background: transparent;
+  color: var(--quill-text-muted);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.quill-editor-container .ql-toolbar .ql-picker-label:hover,
+.quill-editor-container .ql-toolbar .ql-picker.ql-expanded .ql-picker-label {
+  color: var(--quill-text);
+  background-color: var(--quill-hover);
+}
+
+.quill-editor-container .ql-toolbar .ql-picker-options {
+  background-color: var(--quill-bg);
+  border: 1px solid var(--quill-border);
+  border-radius: 6px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  padding: 4px;
+  z-index: 1000;
+}
+
+.quill-editor-container .ql-toolbar .ql-picker-item {
+  color: var(--quill-text-muted);
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.quill-editor-container .ql-toolbar .ql-picker-item:hover {
+  color: var(--quill-text);
+  background-color: var(--quill-hover);
+}
+
+.quill-editor-container .ql-toolbar .ql-picker-item.ql-selected {
+  color: #3b82f6;
+  background-color: var(--quill-active);
+}
+
+/* Color picker item */
+.quill-editor-container .ql-color-picker .ql-picker-options {
+  padding: 8px;
+}
+
+.quill-editor-container .ql-color-picker .ql-picker-item {
+  border-radius: 3px;
+  margin: 1px;
+}
+
+/* Focus border */
+.quill-editor-container .ql-container.ql-focused,
+.quill-editor-container .ql-toolbar.ql-focused {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .quill-editor-container .ql-toolbar {
+    padding: 8px;
+  }
+
+  .quill-editor-container .ql-toolbar .ql-formats {
+    margin-right: 8px;
+  }
+
+  .quill-editor-container .ql-editor {
+    padding: 12px;
+  }
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
