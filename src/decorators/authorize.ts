@@ -22,7 +22,9 @@ export function roles(required: string[] | string, mode: 'every' | 'some' = 'eve
         return next(new UnauthorizedException('User not found'))
       }
 
-      if (user.superUser) await originalMethod.call(this, req, res, next)
+      if (user.superUser) {
+        return await originalMethod.call(this, req, res, next)
+      }
 
       const requiredRoles = Array.isArray(required) ? required : [required]
       const userRoles = user.roles || []
@@ -59,7 +61,9 @@ export function permissions(required: string[] | string, mode: 'every' | 'some' 
         return next(new UnauthorizedException('User not found'))
       }
 
-      if (user.superUser) await originalMethod.call(this, req, res, next)
+      if (user.superUser) {
+        return await originalMethod.call(this, req, res, next)
+      }
 
       const permissions = user.roles?.flatMap(role => ROLES_PERMISSIONS[role] || []) || []
       const uniquePermissions = new Set(permissions)
