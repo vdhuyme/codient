@@ -141,15 +141,4 @@ export default class AuthController {
       next(error)
     }
   }
-
-  @httpGet('/health-check')
-  healthCheck(@request() req: Request, @response() res: Response, @next() next: NextFunction) {
-    try {
-      const uptime = process.uptime()
-      const timestamp = Date.now()
-      return jsonResponse(res, { uptime, timestamp })
-    } catch (error) {
-      next(error)
-    }
-  }
 }
