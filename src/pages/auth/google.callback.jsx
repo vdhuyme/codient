@@ -1,7 +1,7 @@
 import { callback } from '@/api/auth'
 import LoadingOverlay from '@/components/customs/loading.overlay'
 import { useAuth } from '@/contexts/auth'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import toast from 'react-hot-toast'
 import { useNavigate } from 'react-router-dom'
 
@@ -12,8 +12,9 @@ const GoogleCallback = () => {
   const [isLoading, setIsLoading] = useState(false)
   const navigate = useNavigate()
   const { setAuthToken } = useAuth()
+  const handledCode = useRef(null)
 
-  const handleCallback = async (code) => {
+  const handleCallback = useCallback(async (code) => {
     setIsLoading(true)
     try {
       const { accessToken, refreshToken } = await callback(code)
@@ -26,13 +27,14 @@ const GoogleCallback = () => {
     } finally {
       setIsLoading(false)
     }
-  }
+  }, [navigate, setAuthToken])
 
   useEffect(() => {
-    if (code) {
+    if (code && handledCode.current !== code) {
+      handledCode.current = code
       handleCallback(code)
     }
-  }, [code])
+  }, [code, handleCallback])
 
   if (isLoading) {
     return <LoadingOverlay />

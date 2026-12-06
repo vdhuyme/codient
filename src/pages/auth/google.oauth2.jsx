@@ -1,7 +1,7 @@
 import { redirect } from '@/api/auth'
 import { Button } from '@/components/customs/button'
 import { Loader } from 'lucide-react'
-import React, { useState } from 'react'
+import { useState } from 'react'
 
 const GoogleOAuth2 = () => {
   const [isLoading, setIsLoading] = useState(false)
@@ -11,7 +11,7 @@ const GoogleOAuth2 = () => {
     try {
       const data = await redirect()
       window.location.href = data
-    } catch (error) {
+    } catch {
       console.log('Failed to redirect')
     } finally {
       setIsLoading(false)

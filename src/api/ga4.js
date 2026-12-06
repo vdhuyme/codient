@@ -1,4 +1,4 @@
-import { subDays, format, parseISO } from 'date-fns'
+import { subDays, format } from 'date-fns'
 import api from '@/utils/axios'
 
 export const getGA4s = async ({ startAt, endAt }) => {

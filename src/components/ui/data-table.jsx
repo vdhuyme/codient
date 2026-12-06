@@ -31,12 +31,12 @@ const DataTable = ({
   // Trigger onSearch when debounced query changes
   useEffect(() => {
     onSearch?.(searchQueryDebounced)
-  }, [searchQueryDebounced])
+  }, [onSearch, searchQueryDebounced])
 
   // Trigger onSort when sorting changes
   useEffect(() => {
     onSort?.(sorting)
-  }, [sorting])
+  }, [onSort, sorting])
 
   const table = useReactTable({
     data,

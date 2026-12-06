@@ -6,7 +6,6 @@ import { ComposableMap, Geographies, Geography, ZoomableGroup } from 'react-simp
 import { Tooltip } from 'react-tooltip'
 import { format, startOfYear } from 'date-fns'
 import { useGA4s } from '@/hooks/use.stats'
-import Input from '@/components/ui/input'
 import DateInput from '@/components/ui/date-input'
 
 const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'

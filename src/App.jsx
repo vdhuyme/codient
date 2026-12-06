@@ -11,11 +11,14 @@ import LoginPage from '@/pages/auth/login.page'
 import ResumePage from '@/pages/client/resume.page'
 import BlogPage from '@/pages/client/blog.page'
 import BlogDetailPage from '@/pages/client/blog.detail.page'
+import ProjectsPage from '@/pages/client/projects.page'
+import ProjectDetailPage from '@/pages/client/project.detail.page'
 import RegisterPage from '@/pages/auth/register.page'
 import ForgotPasswordPage from '@/pages/auth/forgot.password.page'
 import ScrollToTop from '@/components/customs/scroll.to.top'
 import StatsPage from '@/pages/dashboard/stats.page'
 import PostsPage from '@/pages/dashboard/posts.page'
+import DashboardProjectsPage from '@/pages/dashboard/projects.page'
 import CategoriesPage from '@/pages/dashboard/categories.page'
 import CommentsPage from '@/pages/dashboard/comments.page'
 import ProfilePage from '@/pages/dashboard/profile.page'
@@ -41,6 +44,7 @@ const App = () => {
           <Route path="/admin" element={<AdminLayout />}>
             <Route path="stats" element={<StatsPage />} />
             <Route path="posts" element={<PostsPage />} />
+            <Route path="projects" element={<DashboardProjectsPage />} />
             <Route path="categories" element={<CategoriesPage />} />
             <Route path="comments" element={<CommentsPage />} />
             <Route path="profile" element={<ProfilePage />} />
@@ -54,6 +58,8 @@ const App = () => {
           <Route path="/resume" element={<ResumePage />} />
           <Route path="/posts" element={<BlogPage />} />
           <Route path="/posts/:id/:slug" element={<BlogDetailPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:id/:slug" element={<ProjectDetailPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { User, Lock, Phone, Mail, Save, EyeOff, Eye } from 'lucide-react'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -333,7 +333,7 @@ const PasswordInput = ({ icon, className = '', ...props }) => {
   const [showPassword, setShowPassword] = useState(false)
 
   return (
-    <div className="relative">
+    <div className={`relative ${className}`}>
       <Input type={showPassword ? 'text' : 'password'} icon={icon} {...props} />
       {/* Toggle Icon */}
       <button

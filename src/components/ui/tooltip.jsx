@@ -1,7 +1,7 @@
 import { AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
 
-const Tooltip = ({ children, content, position = 'top', delay = 0.5, className = '' }) => {
+const Tooltip = ({ children, content, position = 'top', className = '' }) => {
   const [isVisible, setIsVisible] = useState(false)
 
   const positions = {

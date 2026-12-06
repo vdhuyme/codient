@@ -23,6 +23,23 @@ const FormField = ({ label, required, error, children }) => (
   </div>
 )
 
+const findParentById = (tree, targetId) => {
+  for (const node of tree) {
+    if (node.children?.some((child) => child.id === targetId)) {
+      return node
+    }
+
+    if (node.children && node.children.length > 0) {
+      const parent = findParentById(node.children, targetId)
+      if (parent) {
+        return parent
+      }
+    }
+  }
+
+  return null
+}
+
 const getAllChildIds = (category, allCategories) => {
   let childIds = []
   const children = allCategories.filter((cat) => cat.parentId === category.id)
@@ -175,38 +192,35 @@ const CategoryForm = ({ defaultValues, onSubmit, isEdit = false, loading = false
   )
 }
 
-const flattenCategories = (tree) => {
+const flattenCategories = (tree, parentId = null) => {
   const result = []
 
-  function traverse(nodes) {
+  function traverse(nodes, currentParentId) {
     for (const node of nodes) {
-      result.push({ ...node, children: undefined })
+      result.push({ ...node, parentId: currentParentId, children: undefined })
       if (node.children && node.children.length > 0) {
-        traverse(node.children)
+        traverse(node.children, node.id)
       }
     }
   }
 
-  traverse(tree)
+  traverse(tree, parentId)
   return result
 }
 
 const CategoriesPage = () => {
   const [selectedCategory, setSelectedCategory] = useState(null)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-  const [isCreating, setIsCreating] = useState(false)
 
   const { data: categories = [], isLoading: categoriesLoading, error: categoriesError } = useCategoryTrees()
   const mutations = useCategoryMutations()
 
   const handleCreate = useCallback(() => {
     setSelectedCategory(null)
-    setIsCreating(true)
   }, [])
 
   const handleEdit = useCallback((category) => {
     setSelectedCategory(category)
-    setIsCreating(false)
   }, [])
 
   const handleDelete = useCallback((category) => {
@@ -214,9 +228,8 @@ const CategoriesPage = () => {
     setDeleteDialogOpen(true)
   }, [])
 
-  const handleAddChild = useCallback((category) => {
+  const handleAddChild = useCallback(() => {
     setSelectedCategory(null)
-    setIsCreating(true)
   }, [])
 
   const handleFormSubmit = useCallback(
@@ -227,7 +240,6 @@ const CategoriesPage = () => {
           setSelectedCategory(null)
         } else {
           await mutations.createCategory.mutateAsync(data)
-          setIsCreating(false)
         }
       } catch (error) {
         console.error('Failed to save category:', error)
@@ -246,35 +258,19 @@ const CategoriesPage = () => {
     }
   }, [selectedCategory, mutations])
 
-  const findParentById = (tree, targetId) => {
-    for (const node of tree) {
-      if (node.children?.some((child) => child.id === targetId)) {
-        return node
-      }
-
-      if (node.children && node.children.length > 0) {
-        const parent = findParentById(node.children, targetId)
-        if (parent) {
-          return parent
-        }
-      }
-    }
-
-    return null
-  }
-
   const editDefaultValues = useMemo(() => {
     return selectedCategory
       ? {
+          id: selectedCategory.id,
           name: selectedCategory.name,
           description: selectedCategory.description,
           thumbnail: selectedCategory.thumbnail,
           icon: selectedCategory.icon,
-          parentId: findParentById(categories, selectedCategory.id)?.id?.toString(),
+          parentId: findParentById(categories, selectedCategory.id)?.id ?? null,
           status: selectedCategory.status
         }
       : null
-  }, [selectedCategory])
+  }, [selectedCategory, categories])
 
   if (categoriesError) {
     return (

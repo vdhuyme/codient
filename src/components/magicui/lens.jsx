@@ -1,6 +1,6 @@
 "use client";;
 import { AnimatePresence, motion, useMotionTemplate } from "motion/react";
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 export function Lens({
   children,
@@ -74,7 +74,7 @@ export function Lens({
         </div>
       </motion.div>
     );
-  }, [currentPosition, lensSize, lensColor, zoomFactor, children, duration]);
+  }, [currentPosition, maskImage, zoomFactor, children, duration]);
 
   return (
     <div

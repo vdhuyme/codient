@@ -274,7 +274,7 @@ const BlogPage = () => {
                 )}
                 {!hasNextPage && posts.length > 0 && (
                   <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm text-gray-400">
-                    You've reached the end of articles
+                    You&apos;ve reached the end of articles
                   </motion.p>
                 )}
               </div>

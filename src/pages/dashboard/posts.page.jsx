@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback } from 'react'
 import { motion } from 'framer-motion'
-import { Plus, Edit, Trash2, Calendar, Clock, Tag, Folder, FileText, CheckCircle, FileClock } from 'lucide-react'
+import { Plus, Edit, Trash2, Calendar, Clock, Tag, Folder, FileText, CheckCircle } from 'lucide-react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import Button from '@/components/ui/button'
@@ -17,8 +17,8 @@ import MultiSelect from '@/components/ui/multi-select'
 import FileUpload from '@/components/ui/file-upload'
 import ConfirmDialog from '@/components/ui/confirm-dialog'
 import { usePosts, usePostMutations, DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '@/hooks/use.posts'
-import { useCategories, useCategoryOptions } from '@/hooks/use.categories'
-import { useTagOptions, useTags } from '@/hooks/use.tags'
+import { useCategoryOptions } from '@/hooks/use.categories'
+import { useTagOptions } from '@/hooks/use.tags'
 import { convertSortingToParams } from '@/utils/convert-sorting-params'
 import { POST_SCHEMA } from './schema/post.schema'
 import PermissionGuard from '@/hocs/permission-guard'
@@ -249,9 +249,6 @@ const PostsPage = () => {
   )
 
   const { data: postsData, isLoading: postsLoading, error: postsError, isFetching: postsFetching } = usePosts(postsParams)
-  const { data: categories = [] } = useCategories()
-  const { data: tags = [] } = useTags()
-
   const mutations = usePostMutations()
 
   const handleCreate = useCallback(() => {
@@ -429,7 +426,7 @@ const PostsPage = () => {
         )
       }
     ],
-    [handleEdit, handleDelete, categories, tags]
+    [handleEdit, handleDelete]
   )
 
   if (postsError) {

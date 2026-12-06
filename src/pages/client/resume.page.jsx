@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Github, Linkedin, Mail, Phone, MapPin, Plane, Book, Music, Coffee, Code, Volleyball, Download, Loader, ChevronLeft } from 'lucide-react'
+import { Github, Linkedin, Mail, Phone, MapPin, ChevronLeft } from 'lucide-react'
 import avatar from '@/assets/profile.png'
 import React from 'react'
 import { Link } from 'react-router-dom'

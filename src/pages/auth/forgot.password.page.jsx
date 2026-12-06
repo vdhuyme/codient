@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, ArrowRight, ChevronLeft, Loader } from 'lucide-react'
+import { Mail, ArrowRight, ChevronLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { FormProvider, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -18,10 +18,9 @@ const ForgotPasswordPage = () => {
     formState: { isValid }
   } = methods
 
-  const [isLoading, setIsLoading] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
 
-  const onSubmit = async (data) => {
+  const onSubmit = async () => {
     toast.error('This feature is under development')
     return
   }
@@ -130,14 +129,8 @@ const ForgotPasswordPage = () => {
                 />
 
                 <Button
-                  disabled={isLoading || !isValid}
-                  icon={
-                    isLoading ? (
-                      <Loader className="mr-2 h-4 w-4 animate-spin" />
-                    ) : (
-                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    )
-                  }
+                  disabled={!isValid}
+                  icon={<ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />}
                   type="submit"
                 >
                   Send Reset Link

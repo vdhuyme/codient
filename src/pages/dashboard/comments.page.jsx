@@ -246,7 +246,7 @@ const CommentsPage = () => {
         )
       }
     ],
-    [handleEdit, handleDelete]
+    [handleEdit, handleDelete, handleStatusToggle]
   )
 
   if (commentsError) {

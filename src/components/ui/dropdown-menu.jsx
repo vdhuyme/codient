@@ -43,7 +43,7 @@ const DropdownMenuTrigger = ({ children, asChild = false }) => {
 }
 
 const DropdownMenuContent = ({ children, align = 'start', className = '' }) => {
-  const { isOpen, setIsOpen } = React.useContext(DropdownMenuContext)
+  const { isOpen } = React.useContext(DropdownMenuContext)
 
   const alignmentClasses = {
     start: 'left-0',

@@ -3,7 +3,6 @@ import { motion } from 'framer-motion'
 import { Github, Twitter, Facebook, Instagram, FileText, ExternalLink, FolderCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import avatar from '@/assets/profile.png'
-import toast from 'react-hot-toast'
 import { Lens } from '@/components/magicui/lens'
 
 const HomePage = () => {
@@ -312,11 +311,7 @@ const HomePage = () => {
             transition={{ duration: 0.8, delay: 1.6 }}
           >
             <ActionButton primary label="Read My Thoughts" to={'/posts'} icon={<ExternalLink className="ml-2 h-4 w-4" />} />
-            <ActionButton
-              label="Things I’ve Built"
-              onClick={() => toast.error('This feature is under development.')}
-              icon={<FolderCheck className="ml-2 h-4 w-4" />}
-            />
+            <ActionButton label="Things I’ve Built" to={'/projects'} icon={<FolderCheck className="ml-2 h-4 w-4" />} />
           </motion.div>
         </motion.div>
       </div>

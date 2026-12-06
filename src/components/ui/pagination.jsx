@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react'
 
-const Pagination = ({ currentPage = 1, totalPages = 1, onPageChange, showFirstLast = true, className = '' }) => {
+const Pagination = ({ currentPage = 1, totalPages = 1, onPageChange, className = '' }) => {
   const getVisiblePages = () => {
     const delta = 2
     const range = []

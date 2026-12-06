@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { cn } from '@/lib/utils'
 
 const ScrollArea = ({
@@ -18,9 +18,6 @@ const ScrollArea = ({
   const [scrollPos, setScrollPos] = useState(0)
   const [thumbSize, setThumbSize] = useState(20)
   const [isDragging, setIsDragging] = useState(false)
-  const [dragStartPos, setDragStartPos] = useState(0)
-  const [dragStartScroll, setDragStartScroll] = useState(0)
-
   const rootRef = useRef(null)
   const viewportRef = useRef(null)
   const thumbRef = useRef(null)
@@ -87,15 +84,6 @@ const ScrollArea = ({
 
     setIsDragging(true)
     setShowScrollbar(true)
-
-    const thumbRect = thumbRef.current.getBoundingClientRect()
-    const clickOffset = isVertical ? e.clientY - thumbRect.top : e.clientX - thumbRect.left
-
-    setDragStartPos(isVertical ? e.clientY - clickOffset : e.clientX - clickOffset)
-
-    if (viewportRef.current) {
-      setDragStartScroll(isVertical ? viewportRef.current.scrollTop : viewportRef.current.scrollLeft)
-    }
 
     const handleMouseMove = (e) => {
       if (!viewportRef.current || !rootRef.current) return
