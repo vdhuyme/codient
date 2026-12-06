@@ -10,8 +10,12 @@ const logger = createLogger({
       format: format.combine(
         format.colorize(),
         format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
-        format.printf(({ timestamp, level, message }) => {
-          return `[${timestamp}] ${level}: ${typeof message === 'object' ? JSON.stringify(message) : message}`
+        format.printf(info => {
+          const { timestamp, level, message, ...meta } = info
+          const text = typeof message === 'object' ? JSON.stringify(message) : message
+          const context = Object.keys(meta).length > 0 ? ` ${JSON.stringify(meta)}` : ''
+
+          return `[${timestamp}] ${level}: ${text}${context}`
         })
       )
     }),

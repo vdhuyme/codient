@@ -24,9 +24,9 @@ import {
 } from 'typeorm'
 import { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity'
 
-export default abstract class BaseRepository<T extends ObjectLiteral>
-  implements IBaseRepository<T>
-{
+export default abstract class BaseRepository<
+  T extends ObjectLiteral
+> implements IBaseRepository<T> {
   protected repository: Repository<T>
   protected metadata: EntityMetadata
   protected dataSource: DataSource
@@ -219,11 +219,13 @@ export default abstract class BaseRepository<T extends ObjectLiteral>
   /** @inheritdoc */
   withTransaction(queryRunner: QueryRunner): IBaseRepository<T> {
     const EntityClass = this.repository.target
-    return new (this.constructor as new (
-      entity: EntityTarget<T>,
-      dataSource: DataSource,
-      queryRunner?: QueryRunner
-    ) => this)(EntityClass, this.dataSource, queryRunner)
+    return new (
+      this.constructor as new (
+        entity: EntityTarget<T>,
+        dataSource: DataSource,
+        queryRunner?: QueryRunner
+      ) => this
+    )(EntityClass, this.dataSource, queryRunner)
   }
 
   /** @inheritdoc */

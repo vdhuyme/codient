@@ -3,7 +3,7 @@ export default class HttpException extends Error {
 
   constructor(message: string, status: number) {
     super(message)
-    this.name = 'ValidationException'
+    this.name = 'HttpException'
     this.status = status
   }
 }
