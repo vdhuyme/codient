@@ -10,7 +10,7 @@ export interface ICategoryService extends IBaseService<Category> {
   store(parentId: string | number, data: DeepPartial<Category>): Promise<Category>
   updateCategory(
     id: string | number,
-    parentId: string | number,
+    parentId: string | number | null | undefined,
     data: DeepPartial<Category>
   ): Promise<Category>
   paginate(options: IQueryOptions<Category>): Promise<IPaginationResult<Category>>

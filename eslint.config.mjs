@@ -5,7 +5,7 @@ import prettier from 'eslint-config-prettier'
 import importPlugin from 'eslint-plugin-import'
 import pluginPrettier from 'eslint-plugin-prettier'
 
-/** @type {import("eslint").Linter.FlatConfig[]} */
+/** @type {import('eslint').Linter.FlatConfig[]} */
 export default [
   {
     ignores: ['dist', 'node_modules', 'coverage', 'typeorm-cli.js']

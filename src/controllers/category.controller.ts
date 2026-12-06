@@ -109,7 +109,13 @@ export default class CategoryController {
   @permissions('category.update')
   @validate([...UPDATE_CATEGORY_REQUEST, ...ID_REQUEST])
   async update(@request() req: Request, @response() res: Response, @next() next: NextFunction) {
-    const { id, parentId, ...rest } = matchedData(req)
+    const data = matchedData(req)
+    const { id, parentId: validatedParentId, ...rest } = data
+    const parentId = Object.prototype.hasOwnProperty.call(req.body, 'parentId')
+      ? req.body.parentId === null
+        ? null
+        : validatedParentId
+      : undefined
 
     try {
       await this.categoryService.updateCategory(id, parentId, rest)

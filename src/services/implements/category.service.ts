@@ -119,7 +119,7 @@ export default class CategoryService extends BaseService<Category> implements IC
 
   async updateCategory(
     id: string | number,
-    parentId: string | number,
+    parentId: string | number | null | undefined,
     data: DeepPartial<Category>
   ): Promise<Category> {
     const category = await this.findById(id)
@@ -127,17 +127,22 @@ export default class CategoryService extends BaseService<Category> implements IC
       throw new BadRequestException(`Not found category ${id}`)
     }
 
-    if (parentId === category.id) {
-      throw new BadRequestException('A category cannot be its own parent')
-    }
+    Object.assign(category, data)
 
-    const parent = await this.getParentOrFail(parentId)
-    Object.assign(category, data, { parent })
+    if (parentId) {
+      if (Number(parentId) === category.id) {
+        throw new BadRequestException('A category cannot be its own parent')
+      }
+
+      category.parent = await this.getParentOrFail(parentId)
+    }
 
     return await this.save(category)
   }
 
-  private async getParentOrFail(parentId: string | number): Promise<Category | null> {
+  private async getParentOrFail(
+    parentId: string | number | null | undefined
+  ): Promise<Category | null> {
     if (!parentId) {
       return null
     }

@@ -6,6 +6,6 @@ export const UPDATE_CATEGORY_REQUEST = [
   body('description').optional().isString(),
   body('thumbnail').optional().isString(),
   body('icon').optional().isString(),
-  body('parentId').optional({ nullable: true }).isNumeric().toInt(),
+  body('parentId').optional({ nullable: true }).isInt({ min: 1 }).toInt(),
   body('status').optional().isIn(Object.values(BASE_STATUS))
 ]
