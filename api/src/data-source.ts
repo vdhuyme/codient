@@ -4,7 +4,7 @@ import path from 'path'
 
 import logger from '@config/logging'
 import { DataSource, DataSourceOptions } from 'typeorm'
-import { NodeEnvironment } from 'types'
+import type { NodeEnvironment } from './types/environment'
 import { config } from '@config/app'
 
 const env = config.app.env
