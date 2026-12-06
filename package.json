@@ -1,17 +1,37 @@
 {
   "name": "@codient/web",
-  "private": true,
-  "version": "1.0.1",
+  "version": "1.1.0",
+  "description": "Codient is a TypeScript-based frontend boilerplate for blogs and developer portfolios.",
+  "keywords": [
+    "codient",
+    "blog",
+    "frontend",
+    "react",
+    "typescript",
+    "vite"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vdhuy/codient"
+  },
+  "license": "MIT",
+  "author": "Vo Duc Huy",
   "type": "module",
   "scripts": {
-    "dev": "vite",
     "build": "vite build",
+    "dev": "vite",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview",
     "prettier": "prettier --check .",
-    "prettier:fix": "prettier --write ."
+    "prettier:fix": "prettier --write .",
+    "preview": "vite preview"
   },
   "overrides": {
+    "d3-interpolate": {
+      "d3-color": "^3.1.0"
+    },
+    "d3-transition": {
+      "d3-color": "^3.1.0"
+    },
     "react-simple-maps": {
       "d3-geo": "^3.1.0",
       "d3-color": "^3.1.0",
@@ -19,12 +39,6 @@
       "d3-zoom": "^3.0.0",
       "react": "^16.8.0 || 17.x || 18.x || 19.x",
       "react-dom": "^16.8.0 || 17.x || 18.x || 19.x"
-    },
-    "d3-interpolate": {
-      "d3-color": "^3.1.0"
-    },
-    "d3-transition": {
-      "d3-color": "^3.1.0"
     }
   },
   "dependencies": {
