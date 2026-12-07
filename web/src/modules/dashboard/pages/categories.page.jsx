@@ -333,7 +333,7 @@ const CategoriesPage = () => {
             <CardTitle>Category Structure</CardTitle>
             <CardDescription>View and manage your category hierarchy</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="px-3">
             <TreeView
               data={categories}
               onEdit={handleEdit}

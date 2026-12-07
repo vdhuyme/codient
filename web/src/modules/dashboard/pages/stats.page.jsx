@@ -6,6 +6,7 @@ import { Tooltip } from 'react-tooltip'
 import { format, startOfYear } from 'date-fns'
 import { useGA4s } from '@/hooks/use.stats'
 import DateInput from '@/components/ui/date-input'
+import { Field, FieldLabel } from '@/components/ui/field'
 
 const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'
 
@@ -43,18 +44,24 @@ const StatsPage = () => {
         </div>
 
         <div className="grid w-full grid-cols-1 gap-2 sm:w-auto sm:grid-cols-2">
-          <DateInput
-            min="2019-01-01"
-            max={dateRange.to}
-            value={dateRange.from}
-            onChange={(e) => setDateRange((prev) => ({ ...prev, from: e.target.value }))}
-          />
-          <DateInput
-            min={dateRange.from}
-            max={format(new Date(), 'yyyy-MM-dd')}
-            value={dateRange.to}
-            onChange={(e) => setDateRange((prev) => ({ ...prev, to: e.target.value }))}
-          />
+          <Field className="sm:w-44">
+            <FieldLabel>From</FieldLabel>
+            <DateInput
+              min="2019-01-01"
+              max={dateRange.to}
+              value={dateRange.from}
+              onChange={(e) => setDateRange((prev) => ({ ...prev, from: e.target.value }))}
+            />
+          </Field>
+          <Field className="sm:w-44">
+            <FieldLabel>To</FieldLabel>
+            <DateInput
+              min={dateRange.from}
+              max={format(new Date(), 'yyyy-MM-dd')}
+              value={dateRange.to}
+              onChange={(e) => setDateRange((prev) => ({ ...prev, to: e.target.value }))}
+            />
+          </Field>
         </div>
       </div>
 

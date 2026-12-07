@@ -27,6 +27,7 @@ import { useAuthStore } from '@/stores/auth.store'
 import { defaultAvatar } from '@/utils/avatar'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
+import ImageGallery from '@/components/ui/image-gallery'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
@@ -130,7 +131,9 @@ const BlogDetailPage = () => {
         <div className="flex flex-col gap-8">
           <Card>
             <CardContent>
-              <article className={RICH_TEXT_CLASS} dangerouslySetInnerHTML={{ __html: post?.content }} />
+              <ImageGallery>
+                <article className={RICH_TEXT_CLASS} dangerouslySetInnerHTML={{ __html: post?.content }} />
+              </ImageGallery>
             </CardContent>
           </Card>
 
@@ -164,16 +167,18 @@ const BlogDetailPage = () => {
               <CardTitle className="text-lg">About the Author</CardTitle>
             </CardHeader>
             <CardContent className="flex items-center gap-4">
-              <Avatar className="size-16 border">
-                <AvatarImage
-                  src={
-                    post?.author.avatar ||
-                    `https://ui-avatars.com/api/?background=0D8ABC&color=fff&name=${post?.author.name}&bold=true&background=random`
-                  }
-                  alt={post?.author.name}
-                />
-                <AvatarFallback>{post?.author.name?.charAt(0)}</AvatarFallback>
-              </Avatar>
+              <ImageGallery>
+                <Avatar className="size-16 border">
+                  <AvatarImage
+                    src={
+                      post?.author.avatar ||
+                      `https://ui-avatars.com/api/?background=0D8ABC&color=fff&name=${post?.author.name}&bold=true&background=random`
+                    }
+                    alt={post?.author.name}
+                  />
+                  <AvatarFallback>{post?.author.name?.charAt(0)}</AvatarFallback>
+                </Avatar>
+              </ImageGallery>
               <div>
                 <h4 className="text-primary font-medium">{post?.author.name}</h4>
                 <p className="text-muted-foreground text-sm">{post?.author.email}</p>
@@ -351,10 +356,12 @@ const RelatedPostCard = ({ post }) => (
 const CommentCard = ({ user, date, content, avatar }) => (
   <div className="flex flex-col gap-2 border-b pb-6 last:border-0 last:pb-0">
     <div className="flex items-start gap-3">
-      <Avatar className="size-10">
-        <AvatarImage src={avatar} alt={user} />
-        <AvatarFallback>{user?.charAt(0)}</AvatarFallback>
-      </Avatar>
+      <ImageGallery>
+        <Avatar className="size-10">
+          <AvatarImage src={avatar} alt={user} />
+          <AvatarFallback>{user?.charAt(0)}</AvatarFallback>
+        </Avatar>
+      </ImageGallery>
       <div>
         <h4 className="text-foreground font-medium">{user}</h4>
         <p className="text-muted-foreground text-xs">{dateFormat(date)}</p>

@@ -15,6 +15,7 @@ import { Spinner } from '@/components/ui/spinner'
 import ServerDataTable from '@/components/ui/server-data-table'
 import MultiSelect from '@/components/ui/multi-select'
 import FileUpload from '@/components/ui/file-upload'
+import ImageGallery from '@/components/ui/image-gallery'
 import ConfirmDialog from '@/components/ui/confirm-dialog'
 import BlockNoteEditor from '@/components/ui/block-note-editor'
 import { usePosts, usePostMutations, DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '@/hooks/use.posts'
@@ -107,7 +108,7 @@ const PostForm = ({ defaultValues, onSubmit, isEdit = false, loading = false }) 
           name="content"
           control={control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="md:col-span-2">
+            <Field data-invalid={fieldState.invalid} className="min-w-0 md:col-span-2">
               <FieldLabel>
                 Content <span className="text-destructive">*</span>
               </FieldLabel>
@@ -320,7 +321,9 @@ const PostsPage = () => {
         header: 'Thumbnail',
         cell: ({ row }) => (
           <div className="bg-muted h-12 w-16 overflow-hidden rounded-lg">
-            <img src={row.original.thumbnail || defaultAvatar(row.original.title)} alt={row.original.title} className="size-full object-cover" />
+            <ImageGallery>
+              <img src={row.original.thumbnail || defaultAvatar(row.original.title)} alt={row.original.title} className="size-full object-cover" />
+            </ImageGallery>
           </div>
         ),
         enableSorting: false

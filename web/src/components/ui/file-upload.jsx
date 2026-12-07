@@ -3,6 +3,7 @@ import { ImagePlus, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { authenticator } from '@/api/imagekit'
 import { Button } from '@/components/ui/button'
+import ImageGallery from '@/components/ui/image-gallery'
 import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/lib/utils'
 
@@ -53,39 +54,57 @@ const FileUpload = ({
     onChange?.(urls.filter((u) => u !== url))
   }
 
+  const canAdd = multiple ? urls.length < maxFiles : urls.length === 0
+  const tile = multiple ? 'aspect-square' : 'h-44 w-full'
+
   return (
-    <div className={cn('flex flex-col gap-3', className)}>
-      {urls.length > 0 && (
-        <div className="flex flex-wrap gap-3">
-          {urls.map((url) => (
-            <div key={url} className="relative">
-              <img src={url} alt="" className="size-20 rounded-md border object-cover" />
+    <div className={cn(multiple ? 'grid grid-cols-3 gap-3 sm:grid-cols-5' : 'flex', className)}>
+      <ImageGallery>
+        {urls.map((url) => (
+          <div key={url} className={cn('group relative overflow-hidden rounded-lg border', tile)}>
+            <img src={url} alt="" className="size-full object-cover" />
+            <Button
+              type="button"
+              variant="destructive"
+              size="icon-xs"
+              className="absolute top-1.5 right-1.5"
+              onClick={() => remove(url)}
+              disabled={disabled}
+              aria-label="Remove file"
+            >
+              <X />
+            </Button>
+            {!multiple && (
               <Button
                 type="button"
-                variant="destructive"
-                size="icon"
-                className="absolute -top-2 -right-2 size-6"
-                onClick={() => remove(url)}
-                disabled={disabled}
-                aria-label="Remove file"
+                variant="secondary"
+                size="sm"
+                className="absolute right-1.5 bottom-1.5"
+                onClick={() => inputRef.current?.click()}
+                disabled={disabled || uploading}
               >
-                <X />
+                {uploading ? <Spinner data-icon="inline-start" /> : <ImagePlus data-icon="inline-start" />}
+                Change
               </Button>
-            </div>
-          ))}
-        </div>
-      )}
+            )}
+          </div>
+        ))}
+      </ImageGallery>
 
-      <Button
-        type="button"
-        variant="outline"
-        className="border-dashed"
-        disabled={disabled || uploading || (multiple && urls.length >= maxFiles)}
-        onClick={() => inputRef.current?.click()}
-      >
-        {uploading ? <Spinner data-icon="inline-start" /> : <ImagePlus data-icon="inline-start" />}
-        {uploading ? 'Uploading...' : placeholder}
-      </Button>
+      {canAdd && (
+        <button
+          type="button"
+          className={cn(
+            'text-muted-foreground hover:bg-muted/50 flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-sm transition-colors disabled:pointer-events-none disabled:opacity-50',
+            tile
+          )}
+          disabled={disabled || uploading}
+          onClick={() => inputRef.current?.click()}
+        >
+          {uploading ? <Spinner /> : <ImagePlus />}
+          {!multiple && (uploading ? 'Uploading...' : placeholder)}
+        </button>
+      )}
 
       <input
         ref={inputRef}

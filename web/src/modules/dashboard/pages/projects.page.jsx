@@ -15,6 +15,7 @@ import { Field, FieldGroup, FieldLabel, FieldDescription, FieldError } from '@/c
 import { Spinner } from '@/components/ui/spinner'
 import ServerDataTable from '@/components/ui/server-data-table'
 import FileUpload from '@/components/ui/file-upload'
+import ImageGallery from '@/components/ui/image-gallery'
 import ConfirmDialog from '@/components/ui/confirm-dialog'
 import BlockNoteEditor from '@/components/ui/block-note-editor'
 import PermissionGuard from '@/guards/permission-guard'
@@ -637,7 +638,9 @@ const ProjectsPage = () => {
         header: 'Thumbnail',
         cell: ({ row }) => (
           <div className="bg-muted h-12 w-16 overflow-hidden rounded-lg">
-            <img src={row.original.thumbnail || defaultAvatar(row.original.name)} alt={row.original.name} className="size-full object-cover" />
+            <ImageGallery>
+              <img src={row.original.thumbnail || defaultAvatar(row.original.name)} alt={row.original.name} className="size-full object-cover" />
+            </ImageGallery>
           </div>
         ),
         enableSorting: false

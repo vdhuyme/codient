@@ -1,7 +1,8 @@
-﻿import { Github, Twitter, Facebook, Instagram, FileText, ExternalLink, FolderCheck } from 'lucide-react'
+import { Github, Twitter, Facebook, Instagram, FileText, ExternalLink, FolderCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import avatar from '@/assets/profile.png'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import ImageGallery from '@/components/ui/image-gallery'
 import { Button } from '@/components/ui/button'
 
 const SOCIAL_LINKS = [
@@ -17,10 +18,12 @@ const HomePage = () => {
     <div className="bg-background relative min-h-svh">
       <div className="container mx-auto flex min-h-svh flex-col items-center justify-center gap-10 px-4 py-20 md:flex-row md:justify-between md:gap-12 lg:px-8">
         <div className="md:flex md:w-2/5 md:justify-center">
-          <Avatar className="size-48 border md:size-72">
-            <AvatarImage src={avatar} alt="Vo Duc Huy" className="object-cover" />
-            <AvatarFallback>VH</AvatarFallback>
-          </Avatar>
+          <ImageGallery>
+            <Avatar className="size-48 border md:size-72">
+              <AvatarImage src={avatar} alt="Vo Duc Huy" className="object-cover" />
+              <AvatarFallback>VH</AvatarFallback>
+            </Avatar>
+          </ImageGallery>
         </div>
 
         <div className="flex flex-col gap-6 text-center md:w-3/5 md:text-left">

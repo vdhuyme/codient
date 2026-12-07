@@ -36,7 +36,11 @@ const BlockNoteEditor = ({ value = '', onChange, placeholder = 'Write your conte
     [editor, onChange]
   )
 
-  return <BlockNoteView editor={editor} editable={editable} theme={theme} />
+  return (
+    <div className="w-full min-w-0 rounded-md border py-3 [&_.bn-editor]:min-h-48 [&_.bn-editor]:break-words">
+      <BlockNoteView editor={editor} editable={editable} theme={theme} />
+    </div>
+  )
 }
 
 export default BlockNoteEditor

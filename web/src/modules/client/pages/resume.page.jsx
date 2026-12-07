@@ -2,6 +2,7 @@ import { Github, Linkedin, Mail, Phone, MapPin, ChevronLeft } from 'lucide-react
 import avatar from '@/assets/profile.png'
 import { Link } from 'react-router-dom'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import ImageGallery from '@/components/ui/image-gallery'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
@@ -40,10 +41,12 @@ const ResumePage = () => {
             </div>
 
             <div className="flex flex-col items-center gap-4">
-              <Avatar className="size-36 border">
-                <AvatarImage src={avatar} alt="Vo Duc Huy" className="object-cover" />
-                <AvatarFallback>VH</AvatarFallback>
-              </Avatar>
+              <ImageGallery>
+                <Avatar className="size-36 border">
+                  <AvatarImage src={avatar} alt="Vo Duc Huy" className="object-cover" />
+                  <AvatarFallback>VH</AvatarFallback>
+                </Avatar>
+              </ImageGallery>
 
               <div className="flex gap-3">
                 <SocialLink icon={<Github />} label="GitHub" href="https://github.com/vdhuyme" />

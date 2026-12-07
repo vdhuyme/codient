@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 import { PROFILE_SCHEMA, PASSWORD_SCHEMA } from '../schema/profile.schema'
 import { toast } from 'sonner'
-import { format } from 'date-fns'
+import { format, parseISO } from 'date-fns'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
@@ -72,7 +72,7 @@ const ProfilePage = () => {
 
   const handleUpdateProfile = async (data) => {
     try {
-      const date = typeof data.dob === 'string' ? new Date(data.dob) : data.dob
+      const date = typeof data.dob === 'string' && data.dob ? parseISO(data.dob.slice(0, 10)) : data.dob
       const formattedDob = date ? format(date, 'yyyy-MM-dd') : null
       const payload = { ...data, dob: formattedDob }
       await updateProfile(payload)
