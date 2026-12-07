@@ -1,0 +1,40 @@
+---
+description: Prefer intent-revealing method verbs; avoid load/build/process/manage/do/helper mush
+alwaysApply: true
+---
+
+# Function naming verbs
+
+Name methods with a verb that states the **domain effect**. Avoid vague verbs as the main action:
+
+| Avoid | Prefer / keep only when |
+| --- | --- |
+| `load` | `find`, `read`, `fetch` (name the source) |
+| `build` | `create`, `map`, `serialize`, `compose`, `sign` |
+| `resolve` | `find`, `get`, `select` (keep only for DI/path resolution) |
+| `handle` | framework `Handler.handle` / event handlers only |
+| `process` | name the change: `applyDiscount`, `markPaid`, `verifyIpn` |
+| `manage` | never — split into concrete verbs |
+| `execute` | CQRS `Handler.execute` / command bus only |
+| `do` | never |
+| `init` | Nest lifecycle (`onModuleInit`) only; otherwise `create` / `register` |
+| `helper` / `*Helper` | never — name the real action |
+
+```ts
+// ❌
+loadSetting();
+buildCheckoutFields();
+processPayment();
+manageOrder();
+doVerify();
+paymentHelper();
+
+// ✅
+findSepaySetting();
+signCheckoutFields();
+markPaymentPaid();
+cancelUnpaidOrder();
+verifyIpnSecret();
+```
+
+When extracting nested logic, give the new function a domain verb — do not name it `helper`.

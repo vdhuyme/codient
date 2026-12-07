@@ -1,0 +1,47 @@
+---
+description: Write JSDoc only where it adds information the signature cannot show
+alwaysApply: true
+---
+
+# JSDoc
+
+JSDoc is for the **contract a reader can't see in the signature**. Default to none.
+
+**Required** on:
+
+- Exported helpers in shared utils (`**/utils/**`, `web/src/lib/**`): one-line summary + `@example` when usage isn't obvious.
+- Any function with a hidden contract: exits the process, mutates globals/env, throws on purpose, depends on call order, has units or security implications.
+
+**Skip** on handlers, controllers, services, repositories, components, hooks and DTO fields (Swagger decorators already document DTOs) unless the rule above applies.
+
+**Format**
+
+- First line: one sentence saying what it does or guarantees. No "This function…".
+- No `{type}` annotations — TypeScript has them.
+- `@param name - …` / `@returns …` only when they add meaning beyond the name and type.
+- Never restate the name, narrate the body, or record history ("added for…", "fixed…").
+
+```ts
+// ❌ Restates the signature
+/**
+ * Run command.
+ * @param {string} command - The command.
+ * @returns {void}
+ */
+export function run(command: string): void {}
+
+// ✅ States the hidden contract
+/** Print `[n/m] title`, run the task, and abort the script if it throws. */
+export function runStep<T>(step: string, title: string, task: () => T): T {}
+
+// ✅ Shared util with example
+/**
+ * Checks whether a value is neither null nor undefined.
+ *
+ * @example
+ * const ids = list.filter(isNotNil);
+ */
+export function isNotNil<T>(value: T | null | undefined): value is T {}
+```
+
+Inline `//` comments follow the same test: state a constraint the code can't show, nothing else.
