@@ -133,7 +133,7 @@ export default class CategoryService extends BaseService<Category> implements IC
       category.parent = null
     } else if (parentId) {
       const descendants = await this.categoryRepository.findDescendants(category)
-      if (descendants.some((item) => item.id === Number(parentId))) {
+      if (descendants.some(item => item.id === Number(parentId))) {
         throw new BadRequestException('A category cannot be its own parent or descendant')
       }
 

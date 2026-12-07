@@ -1,4 +1,4 @@
-﻿import { Github, Linkedin, Mail, Phone, MapPin, ChevronLeft } from 'lucide-react'
+import { Github, Linkedin, Mail, Phone, MapPin, ChevronLeft } from 'lucide-react'
 import avatar from '@/assets/profile.png'
 import { Link } from 'react-router-dom'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -33,7 +33,7 @@ const ResumePage = () => {
               </p>
 
               <div className="flex flex-wrap gap-6">
-                <ContactItem icon={<Mail className="size-4" />} value="mailto:voduchuy2001@gmail.com" />
+                <ContactItem icon={<Mail className="size-4" />} value="mailto:vdhuy.official@gmail.com" />
                 <ContactItem icon={<Phone className="size-4" />} value="tel:+84962785101" />
                 <ContactItem icon={<MapPin className="size-4" />} value="Can Tho City, Vietnam" />
               </div>
@@ -48,7 +48,7 @@ const ResumePage = () => {
               <div className="flex gap-3">
                 <SocialLink icon={<Github />} label="GitHub" href="https://github.com/vdhuyme" />
                 <SocialLink icon={<Linkedin />} label="LinkedIn" href="https://www.linkedin.com/in/vdhme" />
-                <SocialLink icon={<Mail />} label="Email" href="mailto:voduchuy2001@gmail.com" />
+                <SocialLink icon={<Mail />} label="Email" href="mailto:vdhuy.official@gmail.com" />
               </div>
             </div>
           </div>
@@ -63,14 +63,15 @@ const ResumePage = () => {
                 company="CAN THO WATER SUPPLY - SEWERAGE JOINT STOCK COMPANY"
                 period="03/2025 - Present"
                 location="On site / Can Tho City, Vietnam"
-                description="Led the development of full-stack web and geospatial applications using modern frameworks and databases. Focused on building scalable backend services, intelligent search systems, and rich data visualizations."
-                techStack={['Node.js', 'FastAPI (Python)', '.NET', 'MSSQL', 'MongoDB', 'Redis', 'WebGIS']}
+                description="Build and maintain full-stack and geospatial systems with C#/.NET, Python FastAPI, and TypeScript (NestJS, Next.js). Focused on scalable backend services, AI-powered search with RAG and graph-based retrieval, and data visualization."
+                techStack={['C#', '.NET', 'Python', 'FastAPI', 'TypeScript', 'NestJS', 'Next.js', 'RAG', 'Graph', 'MSSQL', 'MongoDB', 'Redis', 'WebGIS']}
                 achievements={[
-                  'Designed and maintained scalable backend systems using FastAPI (Python), .NET, and Node.js,',
-                  'Developed robust RESTful APIs and microservices for internal and external system integration',
-                  'Implemented RAG-based backend services to enhance semantic search and knowledge retrieval',
+                  'Designed and built backend services with C# (.NET) and Python (FastAPI), and TypeScript services with NestJS for internal and external system integration',
+                  'Developed frontend applications with Next.js and TypeScript, consuming REST APIs for dashboards and data visualization',
+                  'Built RAG pipelines (embedding, retrieval, LLM generation) to power semantic search and knowledge retrieval over internal documents',
+                  'Designed graph-based data models and retrieval (Graph RAG) to link related entities and improve answer context for complex queries',
                   'Worked with relational and NoSQL databases (MSSQL, MongoDB, Redis), focusing on data modeling and query optimization',
-                  'Built WebGIS backend services to handle spatial data processing, tile serving, and API endpoints for frontend mapping layers'
+                  'Built WebGIS backend services for spatial data processing, tile serving, and map API endpoints'
                 ]}
               />
 

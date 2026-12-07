@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 import PrivateRoute from './routes/private'
 import PublicRoute from './routes/public'
+import PermissionRoute from './routes/permission'
 import AuthLayout from '@/components/layouts/auth.layout'
 import AdminLayout from '@/components/layouts/admin.layout'
 import ClientLayout from '@/components/layouts/client.layout'
@@ -63,14 +64,63 @@ const App = () => {
 
           <Route element={<PrivateRoute />}>
             <Route path="/admin" element={<AdminLayout />}>
-              <Route path="stats" element={<StatsPage />} />
-              <Route path="posts" element={<PostsPage />} />
-              <Route path="projects" element={<DashboardProjectsPage />} />
-              <Route path="categories" element={<CategoriesPage />} />
-              <Route path="comments" element={<CommentsPage />} />
+              <Route
+                path="stats"
+                element={
+                  <PermissionRoute permission="stats.ga4">
+                    <StatsPage />
+                  </PermissionRoute>
+                }
+              />
+              <Route
+                path="posts"
+                element={
+                  <PermissionRoute permission="post.read">
+                    <PostsPage />
+                  </PermissionRoute>
+                }
+              />
+              <Route
+                path="projects"
+                element={
+                  <PermissionRoute permission="project.read">
+                    <DashboardProjectsPage />
+                  </PermissionRoute>
+                }
+              />
+              <Route
+                path="categories"
+                element={
+                  <PermissionRoute permission="category.read">
+                    <CategoriesPage />
+                  </PermissionRoute>
+                }
+              />
+              <Route
+                path="comments"
+                element={
+                  <PermissionRoute permission="comment.read">
+                    <CommentsPage />
+                  </PermissionRoute>
+                }
+              />
               <Route path="profile" element={<ProfilePage />} />
-              <Route path="tags" element={<TagsPage />} />
-              <Route path="users" element={<UserPage />} />
+              <Route
+                path="tags"
+                element={
+                  <PermissionRoute permission="tag.read">
+                    <TagsPage />
+                  </PermissionRoute>
+                }
+              />
+              <Route
+                path="users"
+                element={
+                  <PermissionRoute permission="user.read">
+                    <UserPage />
+                  </PermissionRoute>
+                }
+              />
             </Route>
           </Route>
 
