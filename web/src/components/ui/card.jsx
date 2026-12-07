@@ -1,31 +1,42 @@
-import { motion } from 'framer-motion'
+﻿import { cn } from '@/lib/utils'
 
-const Card = ({ children, className = '', hover = true, gradient = false, ...props }) => {
-  const gradientClass = gradient ? 'bg-gradient-to-br from-slate-900/50 via-slate-800/30 to-slate-900/50' : 'bg-slate-900/50'
-
+function Card({ className, ...props }) {
   return (
-    <motion.div
-      className={`relative overflow-hidden rounded-xl border border-indigo-500/20 ${gradientClass} backdrop-blur-sm ${className} `}
-      whileHover={hover ? { y: -2 } : {}}
-      transition={{ duration: 0.2 }}
-      {...props}
-    >
-      {/* Subtle gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5" />
-
-      <div className="relative z-10">{children}</div>
-    </motion.div>
+    <div data-slot="card" className={cn('bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm', className)} {...props} />
   )
 }
 
-const CardHeader = ({ children, className = '' }) => <div className={`p-6 pb-4 ${className}`}>{children}</div>
+function CardHeader({ className, ...props }) {
+  return (
+    <div
+      data-slot="card-header"
+      className={cn(
+        '@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6',
+        className
+      )}
+      {...props}
+    />
+  )
+}
 
-const CardContent = ({ children, className = '' }) => <div className={`p-6 pt-0 ${className}`}>{children}</div>
+function CardTitle({ className, ...props }) {
+  return <div data-slot="card-title" className={cn('leading-none font-semibold', className)} {...props} />
+}
 
-const CardFooter = ({ children, className = '' }) => <div className={`border-t border-indigo-500/10 p-6 pt-4 ${className}`}>{children}</div>
+function CardDescription({ className, ...props }) {
+  return <div data-slot="card-description" className={cn('text-muted-foreground text-sm', className)} {...props} />
+}
 
-const CardTitle = ({ children, className = '' }) => <h3 className={`text-lg font-semibold text-white ${className}`}>{children}</h3>
+function CardAction({ className, ...props }) {
+  return <div data-slot="card-action" className={cn('col-start-2 row-span-2 row-start-1 self-start justify-self-end', className)} {...props} />
+}
 
-const CardDescription = ({ children, className = '' }) => <p className={`mt-1 text-sm text-gray-400 ${className}`}>{children}</p>
+function CardContent({ className, ...props }) {
+  return <div data-slot="card-content" className={cn('px-6', className)} {...props} />
+}
 
-export { Card, CardHeader, CardContent, CardFooter, CardTitle, CardDescription }
+function CardFooter({ className, ...props }) {
+  return <div data-slot="card-footer" className={cn('flex items-center px-6 [.border-t]:pt-6', className)} {...props} />
+}
+
+export { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent }

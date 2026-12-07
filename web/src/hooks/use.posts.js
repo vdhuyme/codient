@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { createPost, deletePost, getPosts, updatePost } from '@/api/post'
-import toast from 'react-hot-toast'
+import { toast } from 'sonner'
 
 export const POST_QUERY_KEYS = {
   posts: (params) => ['posts', params],

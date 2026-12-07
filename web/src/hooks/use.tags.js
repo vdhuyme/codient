@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getTags, createTag, updateTag, deleteTag } from '@/api/tags'
-import toast from 'react-hot-toast'
+import { toast } from 'sonner'
 
 export const TAG_QUERY_KEYS = {
   tags: ['tags'],

@@ -1,39 +1,35 @@
-import { AnimatePresence } from 'framer-motion'
-import { useState } from 'react'
+﻿import { cn } from '@/lib/utils'
+import { Tooltip as TooltipPrimitive } from 'radix-ui'
 
-const Tooltip = ({ children, content, position = 'top', className = '' }) => {
-  const [isVisible, setIsVisible] = useState(false)
+function TooltipProvider({ delayDuration = 0, ...props }) {
+  return <TooltipPrimitive.Provider data-slot="tooltip-provider" delayDuration={delayDuration} {...props} />
+}
 
-  const positions = {
-    top: 'bottom-full left-1/2 -translate-x-1/2 mb-2',
-    bottom: 'top-full left-1/2 -translate-x-1/2 mt-2',
-    left: 'right-full top-1/2 -translate-y-1/2 mr-2',
-    right: 'left-full top-1/2 -translate-y-1/2 ml-2'
-  }
+function Tooltip({ ...props }) {
+  return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
+}
 
-  const arrows = {
-    top: 'top-full left-1/2 -translate-x-1/2 border-l-transparent border-r-transparent border-b-transparent border-t-slate-800',
-    bottom: 'bottom-full left-1/2 -translate-x-1/2 border-l-transparent border-r-transparent border-t-transparent border-b-slate-800',
-    left: 'left-full top-1/2 -translate-y-1/2 border-t-transparent border-b-transparent border-r-transparent border-l-slate-800',
-    right: 'right-full top-1/2 -translate-y-1/2 border-t-transparent border-b-transparent border-l-transparent border-r-slate-800'
-  }
+function TooltipTrigger({ ...props }) {
+  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
+}
 
+function TooltipContent({ className, sideOffset = 0, children, ...props }) {
   return (
-    <div className={`relative inline-block ${className}`} onMouseEnter={() => setIsVisible(true)} onMouseLeave={() => setIsVisible(false)}>
-      {children}
-
-      <AnimatePresence>
-        {isVisible && (
-          <div className={`absolute z-50 ${positions[position]}`}>
-            <div className="relative rounded-lg border border-indigo-500/20 bg-slate-800 px-3 py-2 text-sm text-white shadow-xl backdrop-blur-sm">
-              {content}
-              <div className={`absolute h-2 w-2 border-4 ${arrows[position]}`} />
-            </div>
-          </div>
+    <TooltipPrimitive.Portal>
+      <TooltipPrimitive.Content
+        data-slot="tooltip-content"
+        sideOffset={sideOffset}
+        className={cn(
+          'animate-in bg-foreground text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md px-3 py-1.5 text-xs text-balance',
+          className
         )}
-      </AnimatePresence>
-    </div>
+        {...props}
+      >
+        {children}
+        <TooltipPrimitive.Arrow className="bg-foreground fill-foreground z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px]" />
+      </TooltipPrimitive.Content>
+    </TooltipPrimitive.Portal>
   )
 }
 
-export default Tooltip
+export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }

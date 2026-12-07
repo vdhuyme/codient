@@ -1,57 +1,56 @@
-import React from 'react'
+﻿import { cva } from 'class-variance-authority'
+import { cn } from '@/lib/utils'
+import { Tabs as TabsPrimitive } from 'radix-ui'
 
-import { motion } from 'framer-motion'
-import { useState } from 'react'
-
-const Tabs = ({ defaultValue, children, className = '', ...props }) => {
-  const [activeTab, setActiveTab] = useState(defaultValue)
-
+function Tabs({ className, orientation = 'horizontal', ...props }) {
   return (
-    <div className={`w-full ${className}`} {...props}>
-      <TabsContext.Provider value={{ activeTab, setActiveTab }}>{children}</TabsContext.Provider>
-    </div>
+    <TabsPrimitive.Root
+      data-slot="tabs"
+      data-orientation={orientation}
+      orientation={orientation}
+      className={cn('group/tabs flex gap-2 data-[orientation=horizontal]:flex-col', className)}
+      {...props}
+    />
   )
 }
 
-const TabsContext = React.createContext()
+const tabsListVariants = cva(
+  'group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-[orientation=horizontal]/tabs:h-9 group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col data-[variant=line]:rounded-none',
+  {
+    variants: {
+      variant: {
+        default: 'bg-muted',
+        line: 'gap-1 bg-transparent'
+      }
+    },
+    defaultVariants: {
+      variant: 'default'
+    }
+  }
+)
 
-const TabsList = ({ children, className = '' }) => {
-  return <div className={`flex space-x-1 rounded-lg border border-indigo-500/20 bg-slate-800/50 p-1 backdrop-blur-sm ${className}`}>{children}</div>
+function TabsList({ className, variant = 'default', ...props }) {
+  return <TabsPrimitive.List data-slot="tabs-list" data-variant={variant} className={cn(tabsListVariants({ variant }), className)} {...props} />
 }
 
-const TabsTrigger = ({ value, children, className = '' }) => {
-  const { activeTab, setActiveTab } = React.useContext(TabsContext)
-  const isActive = activeTab === value
-
+function TabsTrigger({ className, ...props }) {
   return (
-    <motion.button
-      onClick={() => setActiveTab(value)}
-      className={`relative rounded-md px-3 py-2 text-sm font-medium transition-all duration-200 ${isActive ? 'text-white' : 'text-gray-400 hover:text-gray-300'} ${className} `}
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-    >
-      {isActive && (
-        <motion.div
-          layoutId="activeTab"
-          className="absolute inset-0 rounded-md border border-indigo-500/30 bg-gradient-to-r from-indigo-500/20 to-purple-500/20"
-          transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-        />
+    <TabsPrimitive.Trigger
+      data-slot="tabs-trigger"
+      className={cn(
+        "text-foreground/60 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:text-muted-foreground dark:hover:text-foreground relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-all group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 group-data-[variant=default]/tabs-list:data-[state=active]:shadow-sm group-data-[variant=line]/tabs-list:data-[state=active]:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        'group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-[state=active]:bg-transparent dark:group-data-[variant=line]/tabs-list:data-[state=active]:border-transparent dark:group-data-[variant=line]/tabs-list:data-[state=active]:bg-transparent',
+        'data-[state=active]:bg-background data-[state=active]:text-foreground dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 dark:data-[state=active]:text-foreground',
+        'after:bg-foreground after:absolute after:opacity-0 after:transition-opacity group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-[-5px] group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-right-1 group-data-[orientation=vertical]/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-[state=active]:after:opacity-100',
+        className
       )}
-      <span className="relative z-10">{children}</span>
-    </motion.button>
+      {...props}
+    />
   )
 }
 
-const TabsContent = ({ value, children, className = '' }) => {
-  const { activeTab } = React.useContext(TabsContext)
-
-  if (activeTab !== value) return null
-
-  return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className={`mt-4 ${className}`}>
-      {children}
-    </motion.div>
-  )
+function TabsContent({ className, ...props }) {
+  return <TabsPrimitive.Content data-slot="tabs-content" className={cn('flex-1 outline-none', className)} {...props} />
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsContent }
+export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }

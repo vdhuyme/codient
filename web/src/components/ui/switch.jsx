@@ -1,32 +1,27 @@
-import { motion } from 'framer-motion'
+﻿'use client'
 
-const Switch = ({ checked = false, onChange, disabled = false, label, className = '', ...props }) => {
+import { cn } from '@/lib/utils'
+import { Switch as SwitchPrimitive } from 'radix-ui'
+
+function Switch({ className, size = 'default', ...props }) {
   return (
-    <label className={`flex cursor-pointer items-center space-x-3 ${disabled ? 'cursor-not-allowed opacity-50' : ''} ${className}`}>
-      <div className="relative">
-        <input type="checkbox" checked={checked} onChange={onChange} disabled={disabled} className="sr-only" {...props} />
-
-        <motion.div
-          className={`h-6 w-11 rounded-full border-2 transition-all duration-200 ${
-            checked ? 'border-indigo-500 bg-gradient-to-r from-indigo-500 to-purple-500' : 'border-slate-600 bg-slate-700'
-          } `}
-          whileHover={!disabled ? { scale: 1.05 } : {}}
-          whileTap={!disabled ? { scale: 0.95 } : {}}
-        >
-          <motion.div
-            className="h-4 w-4 rounded-full bg-white shadow-lg"
-            animate={{
-              x: checked ? 18 : 2,
-              y: 2
-            }}
-            transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-          />
-        </motion.div>
-      </div>
-
-      {label && <span className="text-sm font-medium text-gray-300">{label}</span>}
-    </label>
+    <SwitchPrimitive.Root
+      data-slot="switch"
+      data-size={size}
+      className={cn(
+        'peer group/switch focus-visible:border-ring focus-visible:ring-ring/50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input/80 inline-flex shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-[1.15rem] data-[size=default]:w-8 data-[size=sm]:h-3.5 data-[size=sm]:w-6',
+        className
+      )}
+      {...props}
+    >
+      <SwitchPrimitive.Thumb
+        data-slot="switch-thumb"
+        className={cn(
+          'bg-background dark:data-[state=checked]:bg-primary-foreground dark:data-[state=unchecked]:bg-foreground pointer-events-none block rounded-full ring-0 transition-transform group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0'
+        )}
+      />
+    </SwitchPrimitive.Root>
   )
 }
 
-export default Switch
+export { Switch }

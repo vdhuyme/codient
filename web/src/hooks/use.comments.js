@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getComments, updateComment, deleteComment } from '@/api/comment'
-import toast from 'react-hot-toast'
+import { toast } from 'sonner'
 
 export const COMMENT_QUERY_KEYS = {
   comments: ['comments'],

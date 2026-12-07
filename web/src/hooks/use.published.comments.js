@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getPublishedCommentsByPost, createComment } from '@/api/published.comments'
-import toast from 'react-hot-toast'
+import { toast } from 'sonner'
 
 export const PUBLISHED_COMMENT_QUERY_KEYS = {
   comments: (postId) => ['published-comments', postId]

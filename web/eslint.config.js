@@ -43,8 +43,15 @@ export default [
       ...jsxRuntime.rules,
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
-      'react-refresh/only-export-components': ['warn', { allowConstantExport: true, allowExportNames: ['useAuth', 'useAuthorize'] }],
+      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       'react/prop-types': 'off'
+    }
+  },
+  {
+    // shadcn/ui files export component variants next to components by design
+    files: ['src/components/ui/**/*.jsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off'
     }
   }
 ]

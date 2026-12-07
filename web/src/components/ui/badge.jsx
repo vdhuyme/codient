@@ -1,37 +1,31 @@
-import { motion } from 'framer-motion'
+﻿import { cva } from 'class-variance-authority'
+import { cn } from '@/lib/utils'
+import { Slot } from 'radix-ui'
 
-const Badge = ({ children, variant = 'default', size = 'md', className = '', animated = true, ...props }) => {
-  const variants = {
-    default: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
-    success: 'bg-green-500/20 text-green-300 border-green-500/30',
-    warning: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30',
-    error: 'bg-red-500/20 text-red-300 border-red-500/30',
-    secondary: 'bg-slate-500/20 text-slate-300 border-slate-500/30'
-  }
-
-  const sizes = {
-    sm: 'px-2 py-0.5 text-xs',
-    md: 'px-2.5 py-1 text-sm',
-    lg: 'px-3 py-1.5 text-base'
-  }
-
-  const BadgeComponent = animated ? motion.span : 'span'
-  const animationProps = animated
-    ? {
-        whileHover: { scale: 1.05 },
-        whileTap: { scale: 0.95 }
+const badgeVariants = cva(
+  'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3',
+  {
+    variants: {
+      variant: {
+        default: 'bg-primary text-primary-foreground [a&]:hover:bg-primary/90',
+        secondary: 'bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90',
+        destructive:
+          'bg-destructive text-white focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40 [a&]:hover:bg-destructive/90',
+        outline: 'border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground',
+        ghost: '[a&]:hover:bg-accent [a&]:hover:text-accent-foreground',
+        link: 'text-primary underline-offset-4 [a&]:hover:underline'
       }
-    : {}
+    },
+    defaultVariants: {
+      variant: 'default'
+    }
+  }
+)
 
-  return (
-    <BadgeComponent
-      className={`inline-flex items-center rounded-full border font-medium backdrop-blur-sm ${variants[variant]} ${sizes[size]} ${className}`}
-      {...animationProps}
-      {...props}
-    >
-      {children}
-    </BadgeComponent>
-  )
+function Badge({ className, variant = 'default', asChild = false, ...props }) {
+  const Comp = asChild ? Slot.Root : 'span'
+
+  return <Comp data-slot="badge" data-variant={variant} className={cn(badgeVariants({ variant }), className)} {...props} />
 }
 
-export default Badge
+export { Badge, badgeVariants }

@@ -1,10 +1,17 @@
-const Label = ({ children, required = false, className = '', ...props }) => {
+﻿import { cn } from '@/lib/utils'
+import { Label as LabelPrimitive } from 'radix-ui'
+
+function Label({ className, ...props }) {
   return (
-    <label className={`mb-2 block text-sm font-medium text-gray-300 ${className}`} {...props}>
-      {children}
-      {required && <span className="ml-1 text-red-400">*</span>}
-    </label>
+    <LabelPrimitive.Root
+      data-slot="label"
+      className={cn(
+        'flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
+        className
+      )}
+      {...props}
+    />
   )
 }
 
-export default Label
+export { Label }

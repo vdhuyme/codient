@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getCategories, createCategory, updateCategory, deleteCategory, getCategoryTrees } from '@/api/category'
-import toast from 'react-hot-toast'
+import { toast } from 'sonner'
 
 export const useCategories = () => {
   return useQuery({

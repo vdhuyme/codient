@@ -1,74 +1,96 @@
-import { Toaster } from 'react-hot-toast'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 import PrivateRoute from './routes/private'
 import PublicRoute from './routes/public'
 import AuthLayout from '@/components/layouts/auth.layout'
 import AdminLayout from '@/components/layouts/admin.layout'
 import ClientLayout from '@/components/layouts/client.layout'
-import NotFoundPage from '@/pages/error/not.found.page'
-import HomePage from '@/pages/client/home.page'
-import LoginPage from '@/pages/auth/login.page'
-import ResumePage from '@/pages/client/resume.page'
-import BlogPage from '@/pages/client/blog.page'
-import BlogDetailPage from '@/pages/client/blog.detail.page'
-import ProjectsPage from '@/pages/client/projects.page'
-import ProjectDetailPage from '@/pages/client/project.detail.page'
-import RegisterPage from '@/pages/auth/register.page'
-import ForgotPasswordPage from '@/pages/auth/forgot.password.page'
-import ScrollToTop from '@/components/customs/scroll.to.top'
-import StatsPage from '@/pages/dashboard/stats.page'
-import PostsPage from '@/pages/dashboard/posts.page'
-import DashboardProjectsPage from '@/pages/dashboard/projects.page'
-import CategoriesPage from '@/pages/dashboard/categories.page'
-import CommentsPage from '@/pages/dashboard/comments.page'
-import ProfilePage from '@/pages/dashboard/profile.page'
-import TagsPage from '@/pages/dashboard/tags.page'
-import UserPage from '@/pages/dashboard/users.page'
-import GoogleCallback from '@/pages/auth/google.callback'
-import { ScrollProgress } from '@/components/magicui/scroll-progress'
+import NotFoundPage from '@/modules/error/pages/not.found.page'
+import HomePage from '@/modules/client/pages/home.page'
+import LoginPage from '@/modules/auth/pages/login.page'
+import ResumePage from '@/modules/client/pages/resume.page'
+import BlogPage from '@/modules/client/pages/blog.page'
+import BlogDetailPage from '@/modules/client/pages/blog.detail.page'
+import ProjectsPage from '@/modules/client/pages/projects.page'
+import ProjectDetailPage from '@/modules/client/pages/project.detail.page'
+import RegisterPage from '@/modules/auth/pages/register.page'
+import ForgotPasswordPage from '@/modules/auth/pages/forgot.password.page'
+import StatsPage from '@/modules/dashboard/pages/stats.page'
+import PostsPage from '@/modules/dashboard/pages/posts.page'
+import DashboardProjectsPage from '@/modules/dashboard/pages/projects.page'
+import CategoriesPage from '@/modules/dashboard/pages/categories.page'
+import CommentsPage from '@/modules/dashboard/pages/comments.page'
+import ProfilePage from '@/modules/dashboard/pages/profile.page'
+import TagsPage from '@/modules/dashboard/pages/tags.page'
+import UserPage from '@/modules/dashboard/pages/users.page'
+import GoogleCallback from '@/modules/auth/pages/google.callback'
+import { Toaster } from '@/components/ui/sonner'
+import { TooltipProvider } from '@/components/ui/tooltip'
+import { useMe } from '@/hooks/use.auth'
+import { useUiStore } from '@/stores/ui.store'
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
+const ThemeSync = () => {
+  const theme = useUiStore((state) => state.theme)
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+  }, [theme])
+  return null
+}
 
 const App = () => {
+  useMe()
+
   return (
-    <Router>
-      <Routes>
-        <Route element={<AuthLayout />}>
-          <Route element={<PublicRoute />}>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-            <Route path="/auth/google/callback" element={<GoogleCallback />} />
+    <TooltipProvider>
+      <Router>
+        <Routes>
+          <Route element={<AuthLayout />}>
+            <Route element={<PublicRoute />}>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+              <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+              <Route path="/auth/google/callback" element={<GoogleCallback />} />
+            </Route>
           </Route>
-        </Route>
 
-        <Route element={<PrivateRoute />}>
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route path="stats" element={<StatsPage />} />
-            <Route path="posts" element={<PostsPage />} />
-            <Route path="projects" element={<DashboardProjectsPage />} />
-            <Route path="categories" element={<CategoriesPage />} />
-            <Route path="comments" element={<CommentsPage />} />
-            <Route path="profile" element={<ProfilePage />} />
-            <Route path="tags" element={<TagsPage />} />
-            <Route path="users" element={<UserPage />} />
+          <Route element={<PrivateRoute />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route path="stats" element={<StatsPage />} />
+              <Route path="posts" element={<PostsPage />} />
+              <Route path="projects" element={<DashboardProjectsPage />} />
+              <Route path="categories" element={<CategoriesPage />} />
+              <Route path="comments" element={<CommentsPage />} />
+              <Route path="profile" element={<ProfilePage />} />
+              <Route path="tags" element={<TagsPage />} />
+              <Route path="users" element={<UserPage />} />
+            </Route>
           </Route>
-        </Route>
 
-        <Route element={<ClientLayout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/resume" element={<ResumePage />} />
-          <Route path="/posts" element={<BlogPage />} />
-          <Route path="/posts/:id/:slug" element={<BlogDetailPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/projects/:id/:slug" element={<ProjectDetailPage />} />
-        </Route>
+          <Route element={<ClientLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/resume" element={<ResumePage />} />
+            <Route path="/posts" element={<BlogPage />} />
+            <Route path="/posts/:id/:slug" element={<BlogDetailPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:id/:slug" element={<ProjectDetailPage />} />
+          </Route>
 
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
 
-      <ScrollToTop />
-      <ScrollProgress />
-      <Toaster position="top-right" />
-    </Router>
+        <ScrollToTop />
+        <ThemeSync />
+        <Toaster position="top-right" />
+      </Router>
+    </TooltipProvider>
   )
 }
 

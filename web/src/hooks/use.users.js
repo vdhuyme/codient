@@ -1,6 +1,6 @@
 import { getUsers, updateUserStatus } from '@/api/user'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import toast from 'react-hot-toast'
+import { toast } from 'sonner'
 
 export const USER_QUERY_KEYS = {
   users: ['users'],

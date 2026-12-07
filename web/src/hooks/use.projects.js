@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { createProject, deleteProject, getProject, getProjects, updateProject } from '@/api/project'
-import toast from 'react-hot-toast'
+import { toast } from 'sonner'
 
 export const PROJECT_QUERY_KEYS = {
   projects: (params) => ['projects', params],

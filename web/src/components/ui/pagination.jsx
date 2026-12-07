@@ -1,73 +1,71 @@
-import { motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react'
+﻿import { cn } from '@/lib/utils'
+import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from 'lucide-react'
 
-const Pagination = ({ currentPage = 1, totalPages = 1, onPageChange, className = '' }) => {
-  const getVisiblePages = () => {
-    const delta = 2
-    const range = []
-    const rangeWithDots = []
+import { buttonVariants } from '@/components/ui/button'
 
-    for (let i = Math.max(2, currentPage - delta); i <= Math.min(totalPages - 1, currentPage + delta); i++) {
-      range.push(i)
-    }
-
-    if (currentPage - delta > 2) {
-      rangeWithDots.push(1, '...')
-    } else {
-      rangeWithDots.push(1)
-    }
-
-    rangeWithDots.push(...range)
-
-    if (currentPage + delta < totalPages - 1) {
-      rangeWithDots.push('...', totalPages)
-    } else if (totalPages > 1) {
-      rangeWithDots.push(totalPages)
-    }
-
-    return rangeWithDots
-  }
-
-  const PageButton = ({ page, isActive = false, disabled = false, onClick, children }) => (
-    <motion.button
-      onClick={onClick}
-      disabled={disabled}
-      className={`rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
-        isActive ? 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white' : 'text-gray-300 hover:bg-indigo-500/10 hover:text-indigo-300'
-      } ${disabled ? 'cursor-not-allowed opacity-50' : ''} `}
-      whileHover={!disabled && !isActive ? { scale: 1.05 } : {}}
-      whileTap={!disabled ? { scale: 0.95 } : {}}
-    >
-      {children || page}
-    </motion.button>
-  )
-
+function Pagination({ className, ...props }) {
   return (
-    <div className={`flex items-center justify-center space-x-2 ${className}`}>
-      {/* Previous button */}
-      <PageButton disabled={currentPage === 1} onClick={() => onPageChange?.(currentPage - 1)}>
-        <ChevronLeft className="h-4 w-4" />
-      </PageButton>
-
-      {/* Page numbers */}
-      {getVisiblePages().map((page, index) => (
-        <div key={index}>
-          {page === '...' ? (
-            <div className="px-3 py-2">
-              <MoreHorizontal className="h-4 w-4 text-gray-400" />
-            </div>
-          ) : (
-            <PageButton page={page} isActive={page === currentPage} onClick={() => onPageChange?.(page)} />
-          )}
-        </div>
-      ))}
-
-      {/* Next button */}
-      <PageButton disabled={currentPage === totalPages} onClick={() => onPageChange?.(currentPage + 1)}>
-        <ChevronRight className="h-4 w-4" />
-      </PageButton>
-    </div>
+    <nav
+      role="navigation"
+      aria-label="pagination"
+      data-slot="pagination"
+      className={cn('mx-auto flex w-full justify-center', className)}
+      {...props}
+    />
   )
 }
 
-export default Pagination
+function PaginationContent({ className, ...props }) {
+  return <ul data-slot="pagination-content" className={cn('flex flex-row items-center gap-1', className)} {...props} />
+}
+
+function PaginationItem({ ...props }) {
+  return <li data-slot="pagination-item" {...props} />
+}
+
+function PaginationLink({ className, isActive, size = 'icon', ...props }) {
+  return (
+    <a
+      aria-current={isActive ? 'page' : undefined}
+      data-slot="pagination-link"
+      data-active={isActive}
+      className={cn(
+        buttonVariants({
+          variant: isActive ? 'outline' : 'ghost',
+          size
+        }),
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function PaginationPrevious({ className, ...props }) {
+  return (
+    <PaginationLink aria-label="Go to previous page" size="default" className={cn('gap-1 px-2.5 sm:pl-2.5', className)} {...props}>
+      <ChevronLeftIcon />
+      <span className="hidden sm:block">Previous</span>
+    </PaginationLink>
+  )
+}
+
+function PaginationNext({ className, ...props }) {
+  return (
+    <PaginationLink aria-label="Go to next page" size="default" className={cn('gap-1 px-2.5 sm:pr-2.5', className)} {...props}>
+      <span className="hidden sm:block">Next</span>
+      <ChevronRightIcon />
+    </PaginationLink>
+  )
+}
+
+function PaginationEllipsis({ className, ...props }) {
+  return (
+    <span aria-hidden data-slot="pagination-ellipsis" className={cn('flex size-9 items-center justify-center', className)} {...props}>
+      <MoreHorizontalIcon className="size-4" />
+      <span className="sr-only">More pages</span>
+    </span>
+  )
+}
+
+export { Pagination, PaginationContent, PaginationLink, PaginationItem, PaginationPrevious, PaginationNext, PaginationEllipsis }

@@ -1,57 +1,39 @@
 import axios from 'axios'
 import { UNAUTHORIZED } from './http-status-code'
-import NProgress from 'nprogress'
-import 'nprogress/nprogress.css'
 import { config } from './config'
+import { useAuthStore } from '@/stores/auth.store'
 
 const api = axios.create({
   baseURL: config.baseUrl
 })
 
-api.interceptors.request.use(
-  (config) => {
-    NProgress.start()
-
-    const accessToken = localStorage.getItem('access_token')
-    if (accessToken) {
-      config.headers['Authorization'] = `Bearer ${accessToken}`
-    }
-
-    return config
-  },
-  (error) => {
-    NProgress.done()
-    return Promise.reject(error)
+api.interceptors.request.use((config) => {
+  const { accessToken } = useAuthStore.getState()
+  if (accessToken) {
+    config.headers['Authorization'] = `Bearer ${accessToken}`
   }
-)
+  return config
+})
 
 api.interceptors.response.use(
-  (response) => {
-    NProgress.done()
-    return response.data
-  },
+  (response) => response.data,
   async (error) => {
-    NProgress.done()
-
     const originalRequest = error.config
+    const { refreshToken, setAccessToken, logout } = useAuthStore.getState()
 
-    if (error.response?.status === UNAUTHORIZED && !originalRequest._retry && localStorage.getItem('refresh_token')) {
+    if (error.response?.status === UNAUTHORIZED && !originalRequest._retry && refreshToken) {
       originalRequest._retry = true
       try {
-        const refreshToken = localStorage.getItem('refresh_token')
         const response = await axios.post(`${config.baseUrl}/auth/refresh-token`, { refreshToken })
+        const newAccessToken = response.data.data
 
-        const refreshAccessToken = response.data.data
-
-        localStorage.setItem('access_token', refreshAccessToken)
-        api.defaults.headers.common['Authorization'] = `Bearer ${refreshAccessToken}`
+        setAccessToken(newAccessToken)
+        api.defaults.headers.common['Authorization'] = `Bearer ${newAccessToken}`
 
         return api(originalRequest)
       } catch (err) {
         console.error('Token refresh failed:', err)
-
-        localStorage.removeItem('access_token')
-        localStorage.removeItem('refresh_token')
+        logout()
 
         setTimeout(() => {
           window.location.href = '/login'

@@ -1,28 +1,60 @@
-const Table = ({ children, className = '' }) => (
-  <div className="overflow-hidden rounded-xl border border-indigo-500/20 bg-slate-900/50 backdrop-blur-sm">
-    <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5" />
-    <div className="relative z-10 overflow-x-auto">
-      <table className={`w-full ${className}`}>{children}</table>
+﻿import { cn } from '@/lib/utils'
+
+function Table({ className, ...props }) {
+  return (
+    <div data-slot="table-container" className="relative w-full overflow-x-auto">
+      <table data-slot="table" className={cn('w-full caption-bottom text-sm', className)} {...props} />
     </div>
-  </div>
-)
+  )
+}
 
-const TableHeader = ({ children, className = '' }) => <thead className={`border-b border-indigo-500/20 ${className}`}>{children}</thead>
+function TableHeader({ className, ...props }) {
+  return <thead data-slot="table-header" className={cn('[&_tr]:border-b', className)} {...props} />
+}
 
-const TableBody = ({ children, className = '' }) => <tbody className={className}>{children}</tbody>
+function TableBody({ className, ...props }) {
+  return <tbody data-slot="table-body" className={cn('[&_tr:last-child]:border-0', className)} {...props} />
+}
 
-const TableRow = ({ children, className = '', hover = true }) => (
-  <tr className={`border-b border-indigo-500/10 last:border-0 ${hover ? 'hover:bg-indigo-500/5' : ''} ${className}`}>{children}</tr>
-)
+function TableFooter({ className, ...props }) {
+  return <tfoot data-slot="table-footer" className={cn('bg-muted/50 border-t font-medium [&>tr]:last:border-b-0', className)} {...props} />
+}
 
-const TableHead = ({ children, className = '' }) => (
-  <th className={`px-6 py-4 text-left text-sm font-medium text-gray-300 ${className}`}>{children}</th>
-)
+function TableRow({ className, ...props }) {
+  return (
+    <tr
+      data-slot="table-row"
+      className={cn('hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors', className)}
+      {...props}
+    />
+  )
+}
 
-const TableCell = ({ children, className = '', ...props }) => (
-  <td className={`px-6 py-4 text-sm text-gray-300 ${className}`} {...props}>
-    {children}
-  </td>
-)
+function TableHead({ className, ...props }) {
+  return (
+    <th
+      data-slot="table-head"
+      className={cn(
+        'text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]',
+        className
+      )}
+      {...props}
+    />
+  )
+}
 
-export { Table, TableHeader, TableBody, TableRow, TableHead, TableCell }
+function TableCell({ className, ...props }) {
+  return (
+    <td
+      data-slot="table-cell"
+      className={cn('p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]', className)}
+      {...props}
+    />
+  )
+}
+
+function TableCaption({ className, ...props }) {
+  return <caption data-slot="table-caption" className={cn('text-muted-foreground mt-4 text-sm', className)} {...props} />
+}
+
+export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption }
