@@ -102,7 +102,7 @@ const ProfilePage = () => {
           name="avatar"
           control={profileControl}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="w-auto">
+            <Field data-invalid={fieldState.invalid} className="w-full sm:w-64 sm:shrink-0">
               <FieldLabel>Avatar</FieldLabel>
               <FileUpload value={field.value} onChange={field.onChange} placeholder="Upload avatar image" />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}

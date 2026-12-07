@@ -4,7 +4,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from '@/components/ui/card'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Field, FieldGroup, FieldLabel, FieldError } from '@/components/ui/field'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@/components/ui/select'
@@ -41,53 +41,55 @@ const TagForm = ({ defaultValues, onSubmit, isEdit = false, loading = false }) =
   }
 
   return (
-    <form onSubmit={handleSubmit(handleFormSubmit)} className="flex flex-col gap-6">
-      <FieldGroup>
-        <Controller
-          name="name"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="tag-name">
-                Name <span className="text-destructive">*</span>
-              </FieldLabel>
-              <Input {...field} id="tag-name" placeholder="Enter tag name" aria-invalid={fieldState.invalid} />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
+    <form onSubmit={handleSubmit(handleFormSubmit)} className="flex min-h-0 flex-col gap-4">
+      <DialogBody>
+        <FieldGroup>
+          <Controller
+            name="name"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="tag-name">
+                  Name <span className="text-destructive">*</span>
+                </FieldLabel>
+                <Input {...field} id="tag-name" placeholder="Enter tag name" aria-invalid={fieldState.invalid} />
+                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="status"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="tag-status">
-                Status <span className="text-destructive">*</span>
-              </FieldLabel>
-              <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger id="tag-status" className="w-full" aria-invalid={fieldState.invalid}>
-                  <SelectValue placeholder="Select status" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectItem value="published">Published</SelectItem>
-                    <SelectItem value="blocked">Blocked</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
-      </FieldGroup>
+          <Controller
+            name="status"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="tag-status">
+                  Status <span className="text-destructive">*</span>
+                </FieldLabel>
+                <Select value={field.value} onValueChange={field.onChange}>
+                  <SelectTrigger id="tag-status" className="w-full" aria-invalid={fieldState.invalid}>
+                    <SelectValue placeholder="Select status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="published">Published</SelectItem>
+                      <SelectItem value="blocked">Blocked</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              </Field>
+            )}
+          />
+        </FieldGroup>
+      </DialogBody>
 
-      <div className="flex justify-end gap-2 pt-4">
+      <DialogFooter>
         <Button type="submit" disabled={!isValid || loading}>
           {loading && <Spinner data-icon="inline-start" />}
           {isEdit ? 'Update Tag' : 'Create Tag'}
         </Button>
-      </div>
+      </DialogFooter>
     </form>
   )
 }

@@ -4,7 +4,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from '@/components/ui/card'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
@@ -72,154 +72,156 @@ const PostForm = ({ defaultValues, onSubmit, isEdit = false, loading = false }) 
   }
 
   return (
-    <form onSubmit={handleSubmit(handleFormSubmit)} className="flex flex-col gap-6">
-      <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Controller
-          name="title"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="md:col-span-2">
-              <FieldLabel htmlFor="post-title">
-                Title <span className="text-destructive">*</span>
-              </FieldLabel>
-              <Input {...field} id="post-title" aria-invalid={fieldState.invalid} placeholder="Enter post title" />
-              <FieldDescription>{watchedTitle?.length || 0}/200 characters</FieldDescription>
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+    <form onSubmit={handleSubmit(handleFormSubmit)} className="flex min-h-0 flex-col gap-4">
+      <DialogBody>
+        <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Controller
+            name="title"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="md:col-span-2">
+                <FieldLabel htmlFor="post-title">
+                  Title <span className="text-destructive">*</span>
+                </FieldLabel>
+                <Input {...field} id="post-title" aria-invalid={fieldState.invalid} placeholder="Enter post title" />
+                <FieldDescription>{watchedTitle?.length || 0}/200 characters</FieldDescription>
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="excerpt"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="md:col-span-2">
-              <FieldLabel htmlFor="post-excerpt">
-                Excerpt <span className="text-destructive">*</span>
-              </FieldLabel>
-              <Textarea {...field} id="post-excerpt" aria-invalid={fieldState.invalid} placeholder="Brief description of the post" rows={3} />
-              <FieldDescription>{watchedExcerpt?.length || 0}/500 characters</FieldDescription>
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="excerpt"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="md:col-span-2">
+                <FieldLabel htmlFor="post-excerpt">
+                  Excerpt <span className="text-destructive">*</span>
+                </FieldLabel>
+                <Textarea {...field} id="post-excerpt" aria-invalid={fieldState.invalid} placeholder="Brief description of the post" rows={3} />
+                <FieldDescription>{watchedExcerpt?.length || 0}/500 characters</FieldDescription>
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="content"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="min-w-0 md:col-span-2">
-              <FieldLabel>
-                Content <span className="text-destructive">*</span>
-              </FieldLabel>
-              <BlockNoteEditor value={field.value} onChange={field.onChange} placeholder="Write your post content here..." />
-              <FieldDescription>{watchedContent?.length || 0} characters (minimum 50)</FieldDescription>
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="content"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="min-w-0 md:col-span-2">
+                <FieldLabel>
+                  Content <span className="text-destructive">*</span>
+                </FieldLabel>
+                <BlockNoteEditor value={field.value} onChange={field.onChange} placeholder="Write your post content here..." />
+                <FieldDescription>{watchedContent?.length || 0} characters (minimum 50)</FieldDescription>
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="thumbnail"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="md:col-span-2">
-              <FieldLabel>Thumbnail</FieldLabel>
-              <FileUpload value={field.value} onChange={field.onChange} placeholder="Upload post thumbnail" />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="thumbnail"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="order-first md:order-none md:col-span-2">
+                <FieldLabel>Thumbnail</FieldLabel>
+                <FileUpload value={field.value} onChange={field.onChange} placeholder="Upload post thumbnail" />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="readTime"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="post-read-time">
-                Read Time (minutes) <span className="text-destructive">*</span>
-              </FieldLabel>
-              <Input {...field} id="post-read-time" aria-invalid={fieldState.invalid} type="number" placeholder="5" min="1" max="999" />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="readTime"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="post-read-time">
+                  Read Time (minutes) <span className="text-destructive">*</span>
+                </FieldLabel>
+                <Input {...field} id="post-read-time" aria-invalid={fieldState.invalid} type="number" placeholder="5" min="1" max="999" />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="categoryId"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="post-category">
-                Category <span className="text-destructive">*</span>
-              </FieldLabel>
-              <Select value={field.value?.toString()} onValueChange={field.onChange} disabled={categoriesLoading}>
-                <SelectTrigger id="post-category" aria-invalid={fieldState.invalid} className="w-full">
-                  <SelectValue placeholder="Select category" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {categories.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="categoryId"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="post-category">
+                  Category <span className="text-destructive">*</span>
+                </FieldLabel>
+                <Select value={field.value?.toString()} onValueChange={field.onChange} disabled={categoriesLoading}>
+                  <SelectTrigger id="post-category" aria-invalid={fieldState.invalid} className="w-full">
+                    <SelectValue placeholder="Select category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      {categories.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="tagIds"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="md:col-span-2">
-              <FieldLabel>
-                Tags <span className="text-destructive">*</span>
-              </FieldLabel>
-              <MultiSelect options={tags} value={field.value} onChange={field.onChange} placeholder="Select tags" loading={tagsLoading} />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="tagIds"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel>
+                  Tags <span className="text-destructive">*</span>
+                </FieldLabel>
+                <MultiSelect options={tags} value={field.value} onChange={field.onChange} placeholder="Select tags" loading={tagsLoading} />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="status"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="post-status">
-                Status <span className="text-destructive">*</span>
-              </FieldLabel>
-              <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger id="post-status" aria-invalid={fieldState.invalid} className="w-full">
-                  <SelectValue placeholder="Select status" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {STATUS_OPTIONS.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
-      </FieldGroup>
+          <Controller
+            name="status"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="post-status">
+                  Status <span className="text-destructive">*</span>
+                </FieldLabel>
+                <Select value={field.value} onValueChange={field.onChange}>
+                  <SelectTrigger id="post-status" aria-invalid={fieldState.invalid} className="w-full">
+                    <SelectValue placeholder="Select status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      {STATUS_OPTIONS.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+        </FieldGroup>
+      </DialogBody>
 
-      <div className="flex justify-end gap-2 pt-4">
+      <DialogFooter>
         <Button type="submit" disabled={!isValid || isFormLoading}>
           {isFormLoading && <Spinner data-icon="inline-start" />}
           {isEdit ? 'Update Post' : 'Create Post'}
         </Button>
-      </div>
+      </DialogFooter>
     </form>
   )
 }
@@ -523,7 +525,7 @@ const PostsPage = () => {
 
       {/* Create Dialog */}
       <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
-        <DialogContent className="scrollbar-hide max-h-[90vh] overflow-y-auto sm:max-w-4xl">
+        <DialogContent className="sm:max-w-4xl">
           <DialogHeader>
             <DialogTitle>Create New Post</DialogTitle>
             <DialogDescription>Fill in the details to create a new blog post</DialogDescription>
@@ -534,7 +536,7 @@ const PostsPage = () => {
 
       {/* Edit Dialog */}
       <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
-        <DialogContent className="scrollbar-hide max-h-[90vh] overflow-y-auto sm:max-w-4xl">
+        <DialogContent className="sm:max-w-4xl">
           <DialogHeader>
             <DialogTitle>Edit Post</DialogTitle>
             <DialogDescription>Update the post details</DialogDescription>

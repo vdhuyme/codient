@@ -4,7 +4,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from '@/components/ui/card'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
@@ -180,321 +180,329 @@ const ProjectForm = ({ defaultValues, onSubmit, isEdit = false, loading = false 
   }
 
   return (
-    <form onSubmit={handleSubmit(handleFormSubmit)} className="flex flex-col gap-6">
-      <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Controller
-          name="name"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="md:col-span-2">
-              <FieldLabel htmlFor="project-name">
-                Project Name <RequiredMark />
-              </FieldLabel>
-              <Input {...field} id="project-name" aria-invalid={fieldState.invalid} placeholder="Enter project name" />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+    <form onSubmit={handleSubmit(handleFormSubmit)} className="flex min-h-0 flex-col gap-4">
+      <DialogBody>
+        <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Controller
+            name="name"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="md:col-span-2">
+                <FieldLabel htmlFor="project-name">
+                  Project Name <RequiredMark />
+                </FieldLabel>
+                <Input {...field} id="project-name" aria-invalid={fieldState.invalid} placeholder="Enter project name" />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="summary"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="md:col-span-2">
-              <FieldLabel htmlFor="project-summary">Summary</FieldLabel>
-              <Textarea {...field} id="project-summary" aria-invalid={fieldState.invalid} placeholder="A short description of the project" rows={3} />
-              {!fieldState.error && <FieldDescription>{`${watchedSummary?.length || 0}/1000 characters`}</FieldDescription>}
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
-
-        <Controller
-          name="description"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="md:col-span-2">
-              <FieldLabel>Description</FieldLabel>
-              <BlockNoteEditor value={field.value} onChange={field.onChange} placeholder="Describe the project, your role, and the outcomes..." />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
-
-        <Controller
-          name="thumbnail"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="md:col-span-2">
-              <FieldLabel>Thumbnail</FieldLabel>
-              <FileUpload value={field.value} onChange={field.onChange} placeholder="Upload project thumbnail" />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
-
-        <Controller
-          name="gallery"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="md:col-span-2">
-              <FieldLabel>Gallery</FieldLabel>
-              <FileUpload
-                multiple
-                maxFiles={8}
-                value={field.value}
-                onChange={(value) => field.onChange(value || [])}
-                placeholder="Upload project screenshots"
-              />
-              {!fieldState.error && <FieldDescription>Upload up to 8 screenshots of the project</FieldDescription>}
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
-
-        <Controller
-          name="techStack"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="md:col-span-2">
-              <FieldLabel htmlFor="project-tech-stack">Tech Stack</FieldLabel>
-              <Input {...field} id="project-tech-stack" aria-invalid={fieldState.invalid} placeholder="React, Node.js, PostgreSQL" />
-              {!fieldState.error && <FieldDescription>Separate technologies with commas, e.g. React, Node.js, PostgreSQL</FieldDescription>}
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
-
-        <Controller
-          name="repositoryUrl"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-repository-url">Repository URL</FieldLabel>
-              <Input {...field} id="project-repository-url" aria-invalid={fieldState.invalid} placeholder="https://github.com/username/project" />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
-
-        <Controller
-          name="demoUrl"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-demo-url">Demo URL</FieldLabel>
-              <Input {...field} id="project-demo-url" aria-invalid={fieldState.invalid} placeholder="https://project-demo.com" />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
-
-        <Controller
-          name="status"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-status">
-                Status <RequiredMark />
-              </FieldLabel>
-              <OptionSelect
-                id="project-status"
-                options={STATUS_OPTIONS}
-                value={field.value}
-                onChange={field.onChange}
-                placeholder="Select status"
-                invalid={fieldState.invalid}
-              />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
-
-        <Controller
-          name="progressStatus"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-progress-status">
-                Progress Status <RequiredMark />
-              </FieldLabel>
-              <OptionSelect
-                id="project-progress-status"
-                options={PROGRESS_STATUS_OPTIONS}
-                value={field.value}
-                onChange={field.onChange}
-                placeholder="Select progress status"
-                invalid={fieldState.invalid}
-              />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
-
-        <Controller
-          name="priority"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-priority">
-                Priority <RequiredMark />
-              </FieldLabel>
-              <OptionSelect
-                id="project-priority"
-                options={PRIORITY_OPTIONS}
-                value={field.value}
-                onChange={field.onChange}
-                placeholder="Select priority"
-                invalid={fieldState.invalid}
-              />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
-
-        <Controller
-          name="progress"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-progress">
-                Progress (%) <RequiredMark />
-              </FieldLabel>
-              <div className="flex items-center gap-3">
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  step="5"
-                  value={watchedProgress}
-                  onChange={(e) => field.onChange(e.target.value)}
-                  className="bg-muted accent-primary h-2 flex-1 cursor-pointer appearance-none rounded-full"
+          <Controller
+            name="summary"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="md:col-span-2">
+                <FieldLabel htmlFor="project-summary">Summary</FieldLabel>
+                <Textarea
+                  {...field}
+                  id="project-summary"
+                  aria-invalid={fieldState.invalid}
+                  placeholder="A short description of the project"
+                  rows={3}
                 />
-                <Input {...field} id="project-progress" aria-invalid={fieldState.invalid} type="number" min="0" max="100" className="w-24" />
-              </div>
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+                {!fieldState.error && <FieldDescription>{`${watchedSummary?.length || 0}/1000 characters`}</FieldDescription>}
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="client"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-client">Client</FieldLabel>
-              <Input {...field} id="project-client" aria-invalid={fieldState.invalid} placeholder="Client or company name" />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="description"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="md:col-span-2">
+                <FieldLabel>Description</FieldLabel>
+                <BlockNoteEditor value={field.value} onChange={field.onChange} placeholder="Describe the project, your role, and the outcomes..." />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="role"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-role">Your Role</FieldLabel>
-              <Input {...field} id="project-role" aria-invalid={fieldState.invalid} placeholder="e.g. Full-stack Developer" />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="thumbnail"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="md:col-span-2">
+                <FieldLabel>Thumbnail</FieldLabel>
+                <FileUpload value={field.value} onChange={field.onChange} placeholder="Upload project thumbnail" />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="teamSize"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-team-size">Team Size</FieldLabel>
-              <Input {...field} id="project-team-size" aria-invalid={fieldState.invalid} type="number" min="1" placeholder="e.g. 4" />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="gallery"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="md:col-span-2">
+                <FieldLabel>Gallery</FieldLabel>
+                <FileUpload
+                  multiple
+                  maxFiles={8}
+                  value={field.value}
+                  onChange={(value) => field.onChange(value || [])}
+                  placeholder="Upload project screenshots"
+                />
+                {!fieldState.error && <FieldDescription>Upload up to 8 screenshots of the project</FieldDescription>}
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="sortOrder"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-sort-order">Sort Order</FieldLabel>
-              <Input {...field} id="project-sort-order" aria-invalid={fieldState.invalid} type="number" min="0" placeholder="0" />
-              {!fieldState.error && <FieldDescription>Lower numbers appear first</FieldDescription>}
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="techStack"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="md:col-span-2">
+                <FieldLabel htmlFor="project-tech-stack">Tech Stack</FieldLabel>
+                <Input {...field} id="project-tech-stack" aria-invalid={fieldState.invalid} placeholder="React, Node.js, PostgreSQL" />
+                {!fieldState.error && <FieldDescription>Separate technologies with commas, e.g. React, Node.js, PostgreSQL</FieldDescription>}
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="estimatedHours"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-estimated-hours">Estimated Hours</FieldLabel>
-              <Input {...field} id="project-estimated-hours" aria-invalid={fieldState.invalid} type="number" min="0" placeholder="e.g. 120" />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="repositoryUrl"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-repository-url">Repository URL</FieldLabel>
+                <Input {...field} id="project-repository-url" aria-invalid={fieldState.invalid} placeholder="https://github.com/username/project" />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="actualHours"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-actual-hours">Actual Hours</FieldLabel>
-              <Input {...field} id="project-actual-hours" aria-invalid={fieldState.invalid} type="number" min="0" placeholder="e.g. 140" />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="demoUrl"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-demo-url">Demo URL</FieldLabel>
+                <Input {...field} id="project-demo-url" aria-invalid={fieldState.invalid} placeholder="https://project-demo.com" />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="startDate"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-start-date">Start Date</FieldLabel>
-              <Input {...field} id="project-start-date" aria-invalid={fieldState.invalid} type="date" value={field.value || ''} />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="status"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-status">
+                  Status <RequiredMark />
+                </FieldLabel>
+                <OptionSelect
+                  id="project-status"
+                  options={STATUS_OPTIONS}
+                  value={field.value}
+                  onChange={field.onChange}
+                  placeholder="Select status"
+                  invalid={fieldState.invalid}
+                />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="endDate"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="project-end-date">End Date</FieldLabel>
-              <Input {...field} id="project-end-date" aria-invalid={fieldState.invalid} type="date" value={field.value || ''} />
-              <FieldError errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
+          <Controller
+            name="progressStatus"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-progress-status">
+                  Progress Status <RequiredMark />
+                </FieldLabel>
+                <OptionSelect
+                  id="project-progress-status"
+                  options={PROGRESS_STATUS_OPTIONS}
+                  value={field.value}
+                  onChange={field.onChange}
+                  placeholder="Select progress status"
+                  invalid={fieldState.invalid}
+                />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-        <Controller
-          name="featured"
-          control={control}
-          render={({ field }) => (
-            <Field className="md:col-span-2">
-              <FieldLabel htmlFor="project-featured">Featured</FieldLabel>
-              <div className="flex items-center gap-2">
-                <Switch id="project-featured" checked={Boolean(field.value)} onCheckedChange={field.onChange} />
-                <span className="text-muted-foreground text-sm">Show this project in featured sections</span>
-              </div>
-            </Field>
-          )}
-        />
-      </FieldGroup>
+          <Controller
+            name="priority"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-priority">
+                  Priority <RequiredMark />
+                </FieldLabel>
+                <OptionSelect
+                  id="project-priority"
+                  options={PRIORITY_OPTIONS}
+                  value={field.value}
+                  onChange={field.onChange}
+                  placeholder="Select priority"
+                  invalid={fieldState.invalid}
+                />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
 
-      <div className="flex justify-end gap-2 pt-4">
+          <Controller
+            name="progress"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-progress">
+                  Progress (%) <RequiredMark />
+                </FieldLabel>
+                <div className="flex items-center gap-3">
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="5"
+                    value={watchedProgress}
+                    onChange={(e) => field.onChange(e.target.value)}
+                    className="bg-muted accent-primary h-2 flex-1 cursor-pointer appearance-none rounded-full"
+                  />
+                  <Input {...field} id="project-progress" aria-invalid={fieldState.invalid} type="number" min="0" max="100" className="w-24" />
+                </div>
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+
+          <Controller
+            name="client"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-client">Client</FieldLabel>
+                <Input {...field} id="project-client" aria-invalid={fieldState.invalid} placeholder="Client or company name" />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+
+          <Controller
+            name="role"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-role">Your Role</FieldLabel>
+                <Input {...field} id="project-role" aria-invalid={fieldState.invalid} placeholder="e.g. Full-stack Developer" />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+
+          <Controller
+            name="teamSize"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-team-size">Team Size</FieldLabel>
+                <Input {...field} id="project-team-size" aria-invalid={fieldState.invalid} type="number" min="1" placeholder="e.g. 4" />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+
+          <Controller
+            name="sortOrder"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-sort-order">Sort Order</FieldLabel>
+                <Input {...field} id="project-sort-order" aria-invalid={fieldState.invalid} type="number" min="0" placeholder="0" />
+                {!fieldState.error && <FieldDescription>Lower numbers appear first</FieldDescription>}
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+
+          <Controller
+            name="estimatedHours"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-estimated-hours">Estimated Hours</FieldLabel>
+                <Input {...field} id="project-estimated-hours" aria-invalid={fieldState.invalid} type="number" min="0" placeholder="e.g. 120" />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+
+          <Controller
+            name="actualHours"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-actual-hours">Actual Hours</FieldLabel>
+                <Input {...field} id="project-actual-hours" aria-invalid={fieldState.invalid} type="number" min="0" placeholder="e.g. 140" />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+
+          <Controller
+            name="startDate"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-start-date">Start Date</FieldLabel>
+                <Input {...field} id="project-start-date" aria-invalid={fieldState.invalid} type="date" value={field.value || ''} />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+
+          <Controller
+            name="endDate"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="project-end-date">End Date</FieldLabel>
+                <Input {...field} id="project-end-date" aria-invalid={fieldState.invalid} type="date" value={field.value || ''} />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+
+          <Controller
+            name="featured"
+            control={control}
+            render={({ field }) => (
+              <Field className="md:col-span-2">
+                <FieldLabel htmlFor="project-featured">Featured</FieldLabel>
+                <div className="flex items-center gap-2">
+                  <Switch id="project-featured" checked={Boolean(field.value)} onCheckedChange={field.onChange} />
+                  <span className="text-muted-foreground text-sm">Show this project in featured sections</span>
+                </div>
+              </Field>
+            )}
+          />
+        </FieldGroup>
+      </DialogBody>
+
+      <DialogFooter>
         <Button type="submit" disabled={!isValid || loading}>
           {loading && <Spinner data-icon="inline-start" />}
           {isEdit ? 'Update Project' : 'Create Project'}
         </Button>
-      </div>
+      </DialogFooter>
     </form>
   )
 }
@@ -889,7 +897,7 @@ const ProjectsPage = () => {
       </Card>
 
       <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
-        <DialogContent className="scrollbar-hide max-h-[90vh] overflow-y-auto sm:max-w-4xl">
+        <DialogContent className="sm:max-w-4xl">
           <DialogHeader>
             <DialogTitle>Create New Project</DialogTitle>
             <DialogDescription>Fill in the details to add a new portfolio project</DialogDescription>
@@ -899,7 +907,7 @@ const ProjectsPage = () => {
       </Dialog>
 
       <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
-        <DialogContent className="scrollbar-hide max-h-[90vh] overflow-y-auto sm:max-w-4xl">
+        <DialogContent className="sm:max-w-4xl">
           <DialogHeader>
             <DialogTitle>Edit Project</DialogTitle>
             <DialogDescription>Update the project details</DialogDescription>

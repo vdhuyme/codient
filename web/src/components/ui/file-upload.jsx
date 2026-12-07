@@ -55,7 +55,7 @@ const FileUpload = ({
   }
 
   const canAdd = multiple ? urls.length < maxFiles : urls.length === 0
-  const tile = multiple ? 'aspect-square' : 'h-44 w-full'
+  const tile = multiple ? 'aspect-square' : 'aspect-video w-full sm:w-64'
 
   return (
     <div className={cn(multiple ? 'grid grid-cols-3 gap-3 sm:grid-cols-5' : 'flex', className)}>

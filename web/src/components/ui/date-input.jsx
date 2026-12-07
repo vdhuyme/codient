@@ -55,7 +55,8 @@ const DateInput = ({ value, onChange, placeholder = 'dd/mm/yyyy', disabled = fal
               <CalendarIcon />
             </InputGroupButton>
           </PopoverTrigger>
-          <PopoverContent className="w-auto p-0" align="end">
+          {/* Portaled events still bubble through React to InputGroupAddon, whose click handler focuses the input and closes the popover. */}
+          <PopoverContent className="w-auto p-0" align="end" onClick={(e) => e.stopPropagation()}>
             <Calendar
               mode="single"
               captionLayout="dropdown"
