@@ -89,13 +89,13 @@ See the controllers under `api/src/controllers` for route details and permission
 
 ## Screenshots
 
-![Home page](web/assets/home.png)
+![Home page](assets/home.png)
 
-![Dashboard](web/assets/dashboard.png)
+![Dashboard](assets/dashboard.png)
 
-![Blog interface](web/assets/blog.png)
+![Blog interface](assets/blog.png)
 
-![Resume interface](web/assets/resume.png)
+![Resume interface](assets/resume.png)
 
 ## License
 

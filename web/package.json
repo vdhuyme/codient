@@ -44,6 +44,9 @@
     }
   },
   "dependencies": {
+    "@blocknote/core": "^0.57.0",
+    "@blocknote/react": "^0.57.0",
+    "@blocknote/shadcn": "^0.57.0",
     "@hookform/resolvers": "^5.0.1",
     "@imagekit/react": "^5.0.1",
     "@tailwindcss/vite": "^4.1.7",
@@ -73,7 +76,8 @@
     "tailwind-merge": "^3.3.1",
     "tailwindcss": "^4.1.7",
     "vite-plugin-commonjs": "^0.10.4",
-    "zod": "^3.25.13"
+    "zod": "^3.25.13",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
