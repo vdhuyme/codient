@@ -13,7 +13,7 @@ const basePath: string = __dirname
 
 const databaseConfig: Record<NodeEnvironment, DataSourceOptions> = {
   development: {
-    type: 'postgres',
+    type: config.database.connection as 'postgres',
     host: config.database.host,
     port: config.database.port,
     username: config.database.username,
@@ -27,7 +27,7 @@ const databaseConfig: Record<NodeEnvironment, DataSourceOptions> = {
     subscribers: [path.join(basePath, 'subscribers', '**', '*{.ts,.js}')]
   },
   production: {
-    type: 'postgres',
+    type: config.database.connection as 'postgres',
     host: config.database.host,
     port: config.database.port,
     username: config.database.username,
@@ -41,7 +41,7 @@ const databaseConfig: Record<NodeEnvironment, DataSourceOptions> = {
     subscribers: [path.join(basePath, 'subscribers', '**', '*{.ts,.js}')]
   },
   test: {
-    type: 'postgres',
+    type: config.database.connection as 'postgres',
     host: config.database.host,
     port: config.database.port,
     username: config.database.username,
