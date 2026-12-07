@@ -262,7 +262,7 @@ const ProfilePage = () => {
               <TabsTrigger
                 key={`tab-${tab.id}`}
                 value={tab.id}
-                className="bg-card data-[state=active]:border-primary data-[state=active]:bg-primary/10 h-auto w-full justify-start gap-3 rounded-lg border p-4 text-left whitespace-normal"
+                className="bg-card border-border hover:bg-accent data-[state=active]:border-primary data-[state=active]:bg-primary/10 h-auto w-full justify-start gap-3 rounded-lg border p-4 text-left whitespace-normal"
               >
                 <Icon />
                 <div>

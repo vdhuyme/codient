@@ -327,7 +327,7 @@ function SidebarMenu({ className, ...props }) {
 }
 
 function SidebarMenuItem({ className, ...props }) {
-  return <li data-slot="sidebar-menu-item" data-sidebar="menu-item" className={cn('group/menu-item relative', className)} {...props} />
+  return <li data-slot="sidebar-menu-item" data-sidebar="menu-item" className={cn('group/menu-item relative m-0', className)} {...props} />
 }
 
 const sidebarMenuButtonVariants = cva(

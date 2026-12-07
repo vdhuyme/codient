@@ -76,7 +76,7 @@ const AdminLayout = () => {
               <SidebarMenu>
                 {visibleItems.map((item) => (
                   <SidebarMenuItem key={item.id}>
-                    <SidebarMenuButton asChild isActive={pathname.startsWith(item.path)}>
+                    <SidebarMenuButton asChild isActive={pathname.startsWith(item.path)} className="h-10 gap-3 text-[15px] [&>svg]:size-5">
                       <NavLink to={item.path}>
                         <item.icon />
                         <span>{item.label}</span>

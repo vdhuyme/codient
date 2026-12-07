@@ -42,7 +42,7 @@ const StatsPage = () => {
           <p className="text-muted-foreground mt-2">View your website analytics and statistics</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid w-full grid-cols-1 gap-2 sm:w-auto sm:grid-cols-2">
           <DateInput
             min="2019-01-01"
             max={dateRange.to}
