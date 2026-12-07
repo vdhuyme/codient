@@ -19,4 +19,8 @@ export default class CategoryRepository
   async getTrees(): Promise<Category[]> {
     return await this.treeRepository.findTrees()
   }
+
+  async findDescendants(category: Category): Promise<Category[]> {
+    return await this.treeRepository.findDescendants(category)
+  }
 }

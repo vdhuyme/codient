@@ -79,6 +79,7 @@ export default class CategorySeeder extends Seeder {
       }
     ]
 
-    await categoryRepository.insert(categories)
+    // save() (not insert()) so TypeORM also writes the closure-table rows
+    await categoryRepository.save(categoryRepository.create(categories))
   }
 }

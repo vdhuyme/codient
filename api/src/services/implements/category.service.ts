@@ -129,9 +129,12 @@ export default class CategoryService extends BaseService<Category> implements IC
 
     Object.assign(category, data)
 
-    if (parentId) {
-      if (Number(parentId) === category.id) {
-        throw new BadRequestException('A category cannot be its own parent')
+    if (parentId === null) {
+      category.parent = null
+    } else if (parentId) {
+      const descendants = await this.categoryRepository.findDescendants(category)
+      if (descendants.some((item) => item.id === Number(parentId))) {
+        throw new BadRequestException('A category cannot be its own parent or descendant')
       }
 
       category.parent = await this.getParentOrFail(parentId)

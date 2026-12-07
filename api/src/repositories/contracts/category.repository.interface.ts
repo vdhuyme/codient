@@ -3,4 +3,5 @@ import { IBaseRepository } from '@repositories/contracts/base.repository.interfa
 
 export interface ICategoryRepository extends IBaseRepository<Category> {
   getTrees(): Promise<Category[]>
+  findDescendants(category: Category): Promise<Category[]>
 }
